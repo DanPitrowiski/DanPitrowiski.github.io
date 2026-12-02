@@ -204,6 +204,7 @@ h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
 a.row-hit { display: contents; color: inherit; }
 a.row-hit:hover .row-title { text-decoration: underline; text-underline-offset: 3px; }
 .row .thumb { transition: border-color .15s ease; }
+.row .thumb--bottom { object-position: 50% 100%; } /* keeps the bottom of the image, e.g. the Gemini logo, in view */
 a.row-hit:hover .thumb { border-color: var(--v3-soft); }
 a.row-hit:hover { text-decoration: none; }
 
