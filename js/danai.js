@@ -46,6 +46,14 @@
   var open = savedOpen === null ? START_OPEN && window.matchMedia('(min-width: 900px)').matches : savedOpen;
   var busy = false;
 
+  // Greeting bubble above the launcher. Edit these to change what it says.
+  // A 👋 in the text gets the waving animation.
+  var GREETINGS = ['Hi there! 👋', 'Ask me anything 👋', 'Welcome to DanAI 👋'];
+  var BUBBLE_DELAY = 1200;        // ms after a page loads before the bubble appears
+  var BUBBLE_IDLE = 2 * 60 * 1000; // show it again after 2 minutes without a DanAI click
+  var BUBBLE_HIDE_AFTER = 8000;    // ms before it drops into the launcher on its own; 0 keeps it up
+  var SHIMMER_EVERY = 25000;       // while the bubble is away, the rainbow shimmer repeats this often; 0 turns it off
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -110,6 +118,10 @@
   panel.appendChild(body);
   panel.appendChild(form);
   root.appendChild(panel);
+  var bubble = el('button', 'danai-bubble');
+  bubble.type = 'button';
+  bubble.hidden = true;
+  root.appendChild(bubble);
   root.appendChild(launcher);
   document.body.appendChild(root);
 
@@ -198,6 +210,8 @@
     root.classList.toggle('is-open', open);
     panel.hidden = !open;
     launcher.hidden = open;
+    if (open) { hideBubble(true); stopShimmerLoop(); }
+    else if (bubble.hidden) startShimmerLoop();
     launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) { scrollDown(); if (focus) input.focus(); }
     else if (focus) launcher.focus();
@@ -250,6 +264,85 @@
     });
   }
 
+  // ---------- Greeting bubble ----------
+  var idleTimer, hideTimer, lastGreeting = store.get('greeting');
+  function pickGreeting() {
+    var options = GREETINGS.filter(function (g) { return g !== lastGreeting; });
+    if (!options.length) options = GREETINGS;
+    lastGreeting = options[Math.floor(Math.random() * options.length)];
+    store.set('greeting', lastGreeting);
+    return lastGreeting;
+  }
+  function showBubble() {
+    if (open || !GREETINGS.length) return;
+    var text = pickGreeting();
+    bubble.textContent = '';
+    text.split(/(\uD83D\uDC4B)/).forEach(function (part) {
+      if (!part) return;
+      if (part === '\uD83D\uDC4B') {
+        var hand = el('span', 'danai-wave', part);
+        hand.setAttribute('aria-hidden', 'true');
+        bubble.appendChild(hand);
+      } else bubble.appendChild(el('span', 'danai-bubble-text', part.trim()));
+    });
+    var said = text.replace('\uD83D\uDC4B', '').trim();
+    bubble.setAttribute('aria-label', said + (/[.!?]$/.test(said) ? ' ' : '. ') + 'Open DanAI chat');
+    stopShimmerLoop(); // no shimmer while the bubble is showing
+    bubble.hidden = false;
+    bubble.classList.remove('is-leaving');
+    // restart the entrance animation each time it appears
+    bubble.classList.remove('is-in'); void bubble.offsetWidth; bubble.classList.add('is-in');
+    clearTimeout(hideTimer);
+    startHideTimer();
+  }
+  function startHideTimer() {
+    clearTimeout(hideTimer);
+    if (BUBBLE_HIDE_AFTER) hideTimer = setTimeout(function () { hideBubble(); }, BUBBLE_HIDE_AFTER);
+  }
+  // Drops down into the launcher, then a rainbow shimmer runs across the launcher
+  function hideBubble(instant) {
+    clearTimeout(hideTimer);
+    if (bubble.hidden) return;
+    if (instant) { bubble.hidden = true; bubble.classList.remove('is-leaving'); return; }
+    bubble.classList.remove('is-in');
+    bubble.classList.add('is-leaving');
+    setTimeout(function () {
+      if (!bubble.classList.contains('is-leaving')) return;
+      bubble.hidden = true;
+      bubble.classList.remove('is-leaving');
+      shimmer();
+      startShimmerLoop();
+    }, 420);
+  }
+  function shimmer() {
+    if (open || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    launcher.classList.remove('is-shimmer'); void launcher.offsetWidth; launcher.classList.add('is-shimmer');
+  }
+  var shimmerTimer;
+  function startShimmerLoop() {
+    clearInterval(shimmerTimer);
+    if (SHIMMER_EVERY) shimmerTimer = setInterval(shimmer, SHIMMER_EVERY);
+  }
+  function stopShimmerLoop() {
+    clearInterval(shimmerTimer);
+    launcher.classList.remove('is-shimmer');
+  }
+  launcher.addEventListener('animationend', function (e) { if (e.animationName === 'danai-shimmer') launcher.classList.remove('is-shimmer'); });
+  // Hovering holds the bubble in place; the 8 seconds start again when the pointer leaves
+  bubble.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+  bubble.addEventListener('mouseleave', function () { if (!bubble.hidden) startHideTimer(); });
+  // Any DanAI click restarts the 2-minute clock
+  function restartIdle() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      if (open) return restartIdle();
+      showBubble();
+      restartIdle();
+    }, BUBBLE_IDLE);
+  }
+  bubble.addEventListener('click', function () { hideBubble(true); setOpen(true, true); restartIdle(); });
+  root.addEventListener('click', function (e) { if (e.target !== bubble && !bubble.contains(e.target)) restartIdle(); });
+
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
   launcher.addEventListener('click', function () { setOpen(true, true); });
   minimize.addEventListener('click', function () { setOpen(false, true); });
@@ -257,4 +350,6 @@
 
   renderAll();
   setOpen(open, false);
+  setTimeout(showBubble, BUBBLE_DELAY);
+  restartIdle();
 })();
