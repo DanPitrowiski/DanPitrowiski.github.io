@@ -203,6 +203,8 @@ h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
 .row-links a { font: 500 15px/1.65 var(--f-sans); white-space: nowrap; }
 a.row-hit { display: contents; color: inherit; }
 a.row-hit:hover .row-title { text-decoration: underline; text-underline-offset: 3px; }
+.row .thumb { transition: border-color .15s ease; }
+a.row-hit:hover .thumb { border-color: var(--v3-soft); }
 a.row-hit:hover { text-decoration: none; }
 
 .timeline { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 1px solid var(--v3-rule); display: grid; gap: 28px; }
@@ -498,6 +500,45 @@ body.lb-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } .magnet.snap { animation: none; } }
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; gap: 28px; }
+}
+
+
+/* ---------- Framed screenshots (opt in with .cs--framed on <main>) ----------
+   Each screenshot sits on a soft panel with a thin frame and a lift shadow.
+   Change the look here: panel color, frame color, frame width, padding, radii. */
+.cs--framed {
+  --shot-bg: #efebe5;          /* the panel behind the screenshot */
+  --shot-frame: #dcd7cf;       /* the line around the screenshot */
+  --shot-caption: #6b6660;     /* caption text inside the panel */
+  --shot-frame-width: 1px;     /* try 8px with --shot-frame: #15181d for a device bezel */
+  --shot-pad: clamp(14px, 5.5%, 44px);
+  --shot-radius: 18px;         /* panel corners */
+  --shot-inner-radius: 8px;    /* screenshot corners */
+  --shot-shadow: 0 1px 2px rgba(20, 22, 26, .06), 0 14px 34px -10px rgba(20, 22, 26, .22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cs--framed { --shot-bg: #1f2227; --shot-frame: #343941; --shot-caption: #a5a09a; --shot-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -10px rgba(0, 0, 0, .6); }
+}
+:root[data-theme="dark"] .cs--framed { --shot-bg: #1f2227; --shot-frame: #343941; --shot-caption: #a5a09a; --shot-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -10px rgba(0, 0, 0, .6); }
+.cs--framed .shot-frame {
+  padding: var(--shot-pad); border-radius: var(--shot-radius); background: var(--shot-bg);
+}
+.cs--framed .shot-frame > img, .cs--framed .shot-frame > video, .cs--framed .shot-frame .pair > img {
+  display: block; width: 100%;
+  border: var(--shot-frame-width) solid var(--shot-frame); border-radius: var(--shot-inner-radius);
+  box-shadow: var(--shot-shadow); background: var(--v3-card);
+}
+.cs--framed .fig-narrow .shot-frame > img { max-width: 640px; margin-inline: auto; }
+/* Transparent cut-outs: keep the panel, skip the frame and shadow */
+.cs--framed .fig-plain .shot-frame > img { border: 0; border-radius: 0; box-shadow: none; background: none; }
+/* in a gallery row, panels stretch to the tallest one */
+.cs--framed figure > .shot-frame { box-sizing: border-box; height: 100%; }
+.cs--framed .shot-frame > figcaption {
+  margin-top: calc(var(--shot-pad) * .7); margin-bottom: calc(var(--shot-pad) * -.35);
+  text-align: center; color: var(--shot-caption);
+}
+@media (max-width: 640px) {
+  .cs--framed { --shot-pad: 12px; --shot-radius: 14px; --shot-inner-radius: 6px; }
 }
 
 /* ---------- Tablet ---------- */

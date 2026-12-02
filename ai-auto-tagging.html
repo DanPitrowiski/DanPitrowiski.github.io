@@ -45,7 +45,7 @@
   </ol>
 </nav>
 
-<main class="cs">
+<main class="cs cs--framed">
   <figure class="lead-media">
     <video autoplay muted loop playsinline preload="metadata" poster="images/v3/card-ai-auto-tagging.jpg" aria-label="Animation: a user hovers a CUSTOMER-SUPPORT tag marked negative on the comment “Customer Support crushed it,” clicks Positive, and the tag turns from red to green.">
       <source src="images/v3/card-ai-auto-tagging.mp4" type="video/mp4">
@@ -67,9 +67,11 @@
     <p>CXInsights (CXI) was Wootric’s app for analyzing large volumes of open-ended survey feedback.</p>
     <p>Each comment was tagged by topic, like UX/UI or ONBOARDING. Every tag got its own sentiment score, and so did the comment as a whole. We grouped sentiment into Negative, Neutral, and Positive.</p>
     <figure>
-      <video autoplay muted loop playsinline preload="none" poster="images/v3/ai-cxi-feedback-view.jpg" aria-label="Screen recording of the CXInsights feedback view: filtering by tag, with a feedback breakdown chart and tagged feedback cards.">
+      <div class="shot-frame">
+<video autoplay muted loop playsinline preload="none" poster="images/v3/ai-cxi-feedback-view.jpg" aria-label="Screen recording of the CXInsights feedback view: filtering by tag, with a feedback breakdown chart and tagged feedback cards.">
         <source src="images/v3/ai-cxi-feedback-view.mp4" type="video/mp4">
       </video>
+</div>
     </figure>
   </section>
 
@@ -81,8 +83,10 @@
     <p>Customers weren’t confident the AI tagged feedback and scored sentiment correctly.</p>
     <p>Our Enterprise customers had millions of responses. They wanted all of them in one place with the AI run on top. So the solution had to work at that volume.</p>
     <figure class="fig-narrow">
-      <img src="images/v3/ai-smart-tag.png" alt="A feedback card with a Smart Tag and its positive and negative tag sentiments" loading="lazy" data-zoom width="1002" height="299">
+      <div class="shot-frame">
+<img src="images/v3/ai-smart-tag.png" alt="A feedback card with a Smart Tag and its positive and negative tag sentiments" loading="lazy" data-zoom width="1002" height="299">
       <figcaption>A Smart Tag with its sentiment, applied automatically.</figcaption>
+</div>
     </figure>
   </section>
 
@@ -115,8 +119,10 @@
     <h2 id="h-generic">First test: generic models</h2>
     <p>We started by testing generic models with our customers. They missed a lot of context. “Michelle crushed it” came back negative. A comment about uploading documents on mobile got tagged DOCS instead of PERFORMANCE. It wouldn’t work well enough for our customers.</p>
     <figure>
-      <img src="images/v3/ai-generic-vs-wootric.png" alt="Table of short feedback examples comparing generic model tags with Wootric’s tags and sentiment" loading="lazy" data-zoom width="1125" height="593">
+      <div class="shot-frame">
+<img src="images/v3/ai-generic-vs-wootric.png" alt="Table of short feedback examples comparing generic model tags with Wootric’s tags and sentiment" loading="lazy" data-zoom width="1125" height="593">
       <figcaption>Generic model results vs. what our custom models would do.</figcaption>
+</div>
     </figure>
   </section>
 
@@ -126,10 +132,12 @@
     <h2 id="h-custom">Custom models, built with customers</h2>
     <p>Customers wanted the AI to be at least as good as their own teams already were at tagging feedback. Our three personas were spread across a wide range of industries, so we partnered with customers to create training data for each vertical.</p>
     <figure class="fig-pair">
-      <div class="pair">
+      <div class="shot-frame">
+<div class="pair">
         <img src="images/v3/ai-customer-logos.png" alt="Logos of Wootric customers, including Buffer, Raygun, Docker, Grubhub and Hootsuite" loading="lazy" data-zoom width="795" height="595">
         <img src="images/wootric/wootric-personas.png" alt="The three CXI personas: CX, PX and CS Program Owners" loading="lazy" data-zoom width="1391" height="734">
       </div>
+</div>
     </figure>
     <h3>One tag set per industry</h3>
     <p>Each industry got its own set of Smart Tags, trained on that industry’s feedback. Every tag came with a plain-language definition, so customers knew exactly what it would catch.</p>
@@ -253,8 +261,10 @@
     <h2 id="h-beta">CXI beta</h2>
     <p>We gave customers a beta version of CXI and let them use it while we gathered feedback.</p>
     <figure>
-      <img src="images/v3/ai-beta-feedback.png" alt="The CXI beta feedback view with a list of tagged feedback cards" loading="lazy" data-zoom width="1440" height="923">
+      <div class="shot-frame">
+<img src="images/v3/ai-beta-feedback.png" alt="The CXI beta feedback view with a list of tagged feedback cards" loading="lazy" data-zoom width="1440" height="923">
       <figcaption>The CXI beta feedback view.</figcaption>
+</div>
     </figure>
   </section>
 
@@ -269,7 +279,9 @@
       <li>The training data was the source of truth, while individual edits were not as reliable.</li>
     </ul>
     <figure class="fig-plain">
-      <img src="images/v3/ai-fix-single-tag.png" alt="A feedback comment with its tags, zoomed in on a single tag being changed" loading="lazy" data-zoom width="1604" height="529">
+      <div class="shot-frame">
+<img src="images/v3/ai-fix-single-tag.png" alt="A feedback comment with its tags, zoomed in on a single tag being changed" loading="lazy" data-zoom width="1604" height="529">
+</div>
     </figure>
     <blockquote class="pull"><p>“Can I play with the model?”</p><cite><strong>Frequent Customer Question</strong></cite></blockquote>
     <h3>Why we said no</h3>
@@ -279,11 +291,13 @@
       <li>In testing, exposing these settings caused more confusion than it solved.</li>
     </ul>
     <figure class="fig-pair">
-      <div class="pair">
+      <div class="shot-frame">
+<div class="pair">
         <img src="images/v3/ai-f1-delta.png" alt="Bar chart of F1 score percent delta by tag" loading="lazy" data-zoom width="1323" height="782">
         <img src="images/v3/ai-human-vs-llm.png" alt="Chart of human vs LLM mean sentiment scores with 96.5% confidence intervals" loading="lazy" data-zoom width="500" height="371">
       </div>
       <figcaption>Model evaluation: F1 score delta by tag, and human vs. LLM model sentiment scores.</figcaption>
+</div>
     </figure>
   </section>
 
@@ -298,14 +312,18 @@
       <li><strong>Tag descriptions.</strong> Shown on hover, so customers define their own tagging system and see it where they need it.</li>
     </ul>
     <figure>
-      <video autoplay muted loop playsinline preload="none" poster="images/v3/ai-manage-tags.jpg" aria-label="Screen recording of managing tags: setting a tag’s match phrases, scope filters and description.">
+      <div class="shot-frame">
+<video autoplay muted loop playsinline preload="none" poster="images/v3/ai-manage-tags.jpg" aria-label="Screen recording of managing tags: setting a tag’s match phrases, scope filters and description.">
         <source src="images/v3/ai-manage-tags.mp4" type="video/mp4">
       </video>
       <figcaption>Managing a tag’s settings.</figcaption>
+</div>
     </figure>
     <figure>
-      <img src="images/wootric/tag-hover-examples.png" alt="Hover cards for Smart, Text Match and Manual tags, each showing tag sentiment and how the tag was applied" loading="lazy" data-zoom width="1415" height="946">
+      <div class="shot-frame">
+<img src="images/wootric/tag-hover-examples.png" alt="Hover cards for Smart, Text Match and Manual tags, each showing tag sentiment and how the tag was applied" loading="lazy" data-zoom width="1415" height="946">
       <figcaption>Hover cards explain how each tag was applied and what sentiment it carries.</figcaption>
+</div>
     </figure>
     <h3>Multi-language</h3>
     <ul class="items items--bullets">
@@ -313,8 +331,10 @@
       <li><strong>Inline translations.</strong> Added directly onto the feedback, so it’s easy to read in context.</li>
     </ul>
     <figure>
-      <img src="images/v3/ai-translations.png" alt="Portuguese feedback cards with English translations shown underneath each comment" loading="lazy" data-zoom width="1440" height="923">
+      <div class="shot-frame">
+<img src="images/v3/ai-translations.png" alt="Portuguese feedback cards with English translations shown underneath each comment" loading="lazy" data-zoom width="1440" height="923">
       <figcaption>Portuguese feedback with the English translation added inline.</figcaption>
+</div>
     </figure>
   </section>
 
