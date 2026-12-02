@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="css/style-v3.css">
 <link rel="stylesheet" href="css/danai.css">
 <style>
@@ -25,11 +26,15 @@
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --hub-border: #3987e5; --hub-fill: #17263a;
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #2e9b2e;
   }
 }
+:root[data-theme="dark"] {
+    --hub-border: #3987e5; --hub-fill: #17263a;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #2e9b2e;
+  }
 .diagram svg { display: block; width: 100%; height: auto; border: 1px solid var(--v3-rule); border-radius: 8px; background: color-mix(in srgb, var(--v3-card) 60%, transparent); }
 .diagram text { font-family: var(--f-sans); }
 .node-label { font-size: 15px; font-weight: 600; fill: var(--v3-ink); }
@@ -46,6 +51,7 @@
   <nav aria-label="Elsewhere">
     <a href="https://www.linkedin.com/in/danpitrowiski/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="Daniel%20Pitrowiski%20-%20Senior%20Product%20Designer.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg></button>
   </nav>
 </header>
 

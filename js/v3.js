@@ -1,7 +1,8 @@
 /* v3.js: behavior for the v3 pages (index.html and the pages built from it).
    1. Highlights the current section in the sticky contents rail.
    2. Tabs for the industry tag sets (arrow keys move between tabs).
-   3. Pauses looping videos for people who prefer reduced motion. */
+   3. Pauses looping videos for people who prefer reduced motion.
+   4. The light/dark toggle in the masthead (remembered in localStorage). */
 (function () {
   // 1. Contents rail
   var links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
@@ -75,4 +76,58 @@
   };
   apply();
   if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+
+  // 4. Light/dark toggle. The <head> script applies a saved choice before paint;
+  //    with no saved choice the system setting decides.
+  var root = document.documentElement;
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle'));
+  var current = function () { return root.dataset.theme || (dark && dark.matches ? 'dark' : 'light'); };
+  var sync = function () {
+    var on = current() === 'dark';
+    toggles.forEach(function (b) { b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  };
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      sync();
+    });
+  });
+  if (dark && dark.addEventListener) dark.addEventListener('change', sync);
+  sync();
+  // 5. About fridge: scale the 780×620 stage to its column, and swap a pinned
+  //    polaroid with the big one on click. The letters stay put on the door.
+  var wrap = document.querySelector('.fridge-wrap');
+  if (wrap) {
+    var fit = function () { wrap.style.setProperty('--fs', (wrap.clientWidth / 780).toFixed(4)); };
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap); else window.addEventListener('resize', fit);
+    var pols = Array.prototype.slice.call(wrap.querySelectorAll('.polaroid'));
+    var label = function () {
+      pols.forEach(function (p) {
+        var big = p.dataset.pos === '0';
+        var cap = p.querySelector('span').textContent;
+        p.setAttribute('aria-label', big ? cap + ' (showing)' : 'Show ' + cap);
+        if (big) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+      });
+    };
+    label();
+    pols.forEach(function (p) {
+      p.addEventListener('click', function () {
+        var slot = p.dataset.pos;
+        if (slot === '0') return;
+        var big = pols.filter(function (q) { return q.dataset.pos === '0'; })[0];
+        p.classList.add('is-moving'); big.classList.add('is-moving');
+        p.dataset.pos = '0'; big.dataset.pos = slot;
+        label();
+        var mag = wrap.querySelector('.magnet[data-slot="' + slot + '"]');
+        setTimeout(function () {
+          p.classList.remove('is-moving'); big.classList.remove('is-moving');
+          if (mag) { mag.classList.remove('snap'); void mag.offsetWidth; mag.classList.add('snap'); }
+        }, 560);
+      });
+    });
+  }
 })();
