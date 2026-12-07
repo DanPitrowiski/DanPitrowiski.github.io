@@ -71,8 +71,11 @@ IMPORTANT: Never hard-code colors. Use the CSS custom properties at the top of `
 | `var(--v3-body)` | Body copy |
 | `var(--v3-soft)` | Captions, kickers, meta lines, labels, the rail |
 | `var(--v3-rule)` | Hairline rules, section dividers, borders |
-| `var(--v3-link)` | Links and focus outlines. The only accent color. |
-| `var(--v3-ship)`, `var(--v3-cut)` | Shipped and cut markers (`.mark--ship`, `.mark--cut`) only |
+| `var(--v3-link)` | Links and focus outlines (Powder blue ink) |
+| `var(--v3-ship)`, `var(--v3-cut)` | Shipped and cut markers (`.mark--ship`, `.mark--cut`): Mint and Peach |
+| `var(--v3-note)` | Neutral "worth noting" markers and labels (Butter) |
+| `var(--v3-blush)`, `var(--v3-lilac)`, `var(--v3-aqua)`, `var(--v3-pistachio)`, `var(--v3-coral)`, `var(--v3-stone)` | Extra pastels: blush and lilac accents, aqua info, pistachio growth, coral errors and negative sentiment, stone neutral tags |
+| `var(--v3-<color>-bg)` | The pastel fill for each color above, behind tags, badges, highlights and chart marks. Text on it uses the matching `var(--v3-<color>)`. In dark mode the fill turns into a deep tint and the text into the pastel. |
 
 - Layout: homepage column 880px; case-study column 848px (800px of content); body text, lists and quotes up to 640px; the contents rail sits fixed at the left and hides below 1200px.
 - Breakpoints: 1199px (the rail hides), 900px (tablet) and 640px (phone).

@@ -22,17 +22,15 @@
 /* Unified-data diagram: one color per source system, neutrals from style-v3.css */
 :root {
   --surface-1: var(--v3-card); --border: var(--v3-rule);
-  --hub-border: #184f95; --hub-fill: #eaf1fc;
+  --hub-border: var(--v3-link); --hub-fill: var(--v3-link-bg);
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --hub-border: #3987e5; --hub-fill: #17263a;
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #2e9b2e;
   }
 }
 :root[data-theme="dark"] {
-    --hub-border: #3987e5; --hub-fill: #17263a;
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #2e9b2e;
   }
 .diagram svg { display: block; width: 100%; height: auto; border: 1px solid var(--v3-rule); border-radius: 8px; background: color-mix(in srgb, var(--v3-card) 60%, transparent); }

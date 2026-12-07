@@ -10,9 +10,18 @@
   --v3-soft: #555c66;
   --v3-body: #3d434b;
   --v3-rule: #e6e9ee;
-  --v3-link: #2450b3;
-  --v3-ship: #198b67;
-  --v3-cut: #c2410c;
+  /* Pastel palette (Option C). Each color has a text value (--v3-x) and a fill (--v3-x-bg).
+     Light mode: the fill is the pastel and the text is a darker ink of the same hue. */
+  --v3-link: #274774; --v3-link-bg: #9db8de;        /* Powder blue */
+  --v3-ship: #2b5a43; --v3-ship-bg: #9fd1b8;        /* Mint */
+  --v3-cut: #823715; --v3-cut-bg: #efb59a;         /* Peach */
+  --v3-note: #6e5516; --v3-note-bg: #e9d08f;        /* Butter */
+  --v3-blush: #852440; --v3-blush-bg: #e8a9bb;       /* Blush */
+  --v3-lilac: #553794; --v3-lilac-bg: #c3b4e3;       /* Lilac */
+  --v3-aqua: #295d60; --v3-aqua-bg: #a3d5d8;        /* Aqua */
+  --v3-pistachio: #4e6125; --v3-pistachio-bg: #c8dba0;   /* Pistachio */
+  --v3-coral: #8a1b12; --v3-coral-bg: #f2a39d;       /* Coral */
+  --v3-stone: #655543; --v3-stone-bg: #d8cfc4;       /* Stone */
 
   --f-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* lightbox.js reads these names */
@@ -33,9 +42,16 @@
     --v3-soft: #a1a7b0;
     --v3-body: #c9ccd1;
     --v3-rule: #2b2f35;
-    --v3-link: #8aaefc;
-    --v3-ship: #4fbf96;
-    --v3-cut: #f08a5d;
+    --v3-link: #98aecd; --v3-link-bg: #1a2029;
+    --v3-ship: #a0c5b2; --v3-ship-bg: #1c2621;
+    --v3-cut: #d9a48c; --v3-cut-bg: #2c1d16;
+    --v3-note: #d6c28f; --v3-note-bg: #2b2617;
+    --v3-blush: #d194a5; --v3-blush-bg: #2a191d;
+    --v3-lilac: #aa9acb; --v3-lilac-bg: #1f1a28;
+    --v3-aqua: #8fc0c3; --v3-aqua-bg: #1b2727;
+    --v3-pistachio: #b3c68c; --v3-pistachio-bg: #24281a;
+    --v3-coral: #df8e88; --v3-coral-bg: #2d1716;
+    --v3-stone: #c4bbaf; --v3-stone-bg: #24211e;
   }
 }
 :root[data-theme="dark"] {
@@ -45,9 +61,16 @@
     --v3-soft: #a1a7b0;
     --v3-body: #c9ccd1;
     --v3-rule: #2b2f35;
-    --v3-link: #8aaefc;
-    --v3-ship: #4fbf96;
-    --v3-cut: #f08a5d;
+    --v3-link: #98aecd; --v3-link-bg: #1a2029;
+    --v3-ship: #a0c5b2; --v3-ship-bg: #1c2621;
+    --v3-cut: #d9a48c; --v3-cut-bg: #2c1d16;
+    --v3-note: #d6c28f; --v3-note-bg: #2b2617;
+    --v3-blush: #d194a5; --v3-blush-bg: #2a191d;
+    --v3-lilac: #aa9acb; --v3-lilac-bg: #1f1a28;
+    --v3-aqua: #8fc0c3; --v3-aqua-bg: #1b2727;
+    --v3-pistachio: #b3c68c; --v3-pistachio-bg: #24281a;
+    --v3-coral: #df8e88; --v3-coral-bg: #2d1716;
+    --v3-stone: #c4bbaf; --v3-stone-bg: #24211e;
   }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -206,6 +229,9 @@ a.row-hit:hover .row-title { text-decoration: underline; text-underline-offset: 
 .row .thumb { transition: border-color .15s ease; }
 .row .thumb--bottom { object-position: 50% 100%; } /* keeps the bottom of the image, e.g. the Gemini logo, in view */
 a.row-hit:hover .thumb { border-color: var(--v3-soft); }
+/* Homepage: rounded corners on case study, article and side project media */
+.home .case .media,
+.home .row .thumb { border-radius: 8px; }
 a.row-hit:hover { text-decoration: none; }
 
 .timeline { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 1px solid var(--v3-rule); display: grid; gap: 28px; }

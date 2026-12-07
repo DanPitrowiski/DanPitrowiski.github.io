@@ -23,14 +23,11 @@
 /* Article page: the v3 case-study layout with article-only parts
    (browser frames, section tiers, data tables, the top 10 grid). */
 :root {
-  --must: #198b67; --must-bg: #e4f3ec;
-  --strong: #2450b3; --strong-bg: #e8eefa;
-  --dep: #8a6100; --dep-bg: #fbf1d4;
+  /* Badge colors come from the shared tokens in style-v3.css, which switch for dark mode. */
+  --must: var(--v3-ship); --must-bg: var(--v3-ship-bg);
+  --strong: var(--v3-link); --strong-bg: var(--v3-link-bg);
+  --dep: var(--v3-note); --dep-bg: var(--v3-note-bg);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --must: #4fbf96; --must-bg: #15261f; --strong: #8aaefc; --strong-bg: #172238; --dep: #f0c95a; --dep-bg: #2a2410; }
-}
-:root[data-theme="dark"] { --must: #4fbf96; --must-bg: #15261f; --strong: #8aaefc; --strong-bg: #172238; --dep: #f0c95a; --dep-bg: #2a2410; }
 .dek { margin-top: 16px; max-width: 640px; font-size: 21px; line-height: 1.5; color: var(--v3-soft); }
 .meta-line { margin-top: 20px; font: 500 12px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--v3-soft); }
 .lede { padding-top: 40px; display: grid; gap: 16px; }
