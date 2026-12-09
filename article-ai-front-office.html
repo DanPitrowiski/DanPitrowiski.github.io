@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How I turned a complex sim baseball league into a set of rules and skills an AI can understand. By Daniel Pitrowiski.">
+<meta name="author" content="Dan Pitrowiski">
+<meta property="og:title" content="Designing an AI front office for my sim baseball league">
+<meta property="og:description" content="How I turned a complex system into a set of rules and skills the AI can understand.">
+<meta property="og:image" content="https://danpitrowiski.github.io/images/v3/article-ai-front-office-hero.jpg">
+<meta property="og:type" content="article">
+<title>Designing an AI front office for my sim baseball league · Daniel Pitrowiski</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon-16x16.png">
+<link rel="apple-touch-icon" href="images/favicons/apple-icon-180x180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/style-v3.css">
+<link rel="stylesheet" href="css/danai.css">
+<style>
+/* Article page: the v3 case-study layout with article-only parts (formula boxes, factor lists, paired screenshots). */
+.dek { margin-top: 16px; max-width: 640px; font-size: 21px; line-height: 1.5; color: var(--v3-soft); }
+.meta-line { margin-top: 20px; font: 500 12px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--v3-soft); }
+.block .keys { max-width: 640px; margin: 0; padding-left: 1.4em; display: grid; gap: 6px; font-size: 18px; line-height: 1.6; color: var(--v3-body); }
+.block .keys li::marker { color: var(--v3-soft); }
+.factors { max-width: 640px; margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.factors li { position: relative; padding-left: 24px; font-size: 18px; line-height: 1.6; color: var(--v3-body); }
+.factors li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--v3-soft)); }
+.factors strong { font-weight: 600; color: var(--v3-ink); }
+
+/* Buxton: real life vs. the sim */
+.bux { max-width: 720px; margin: 8px 0; padding: 24px; display: grid; gap: 14px; border: 1px solid var(--v3-rule); border-radius: 16px; background: var(--v3-card); }
+.bux-title { font: 500 12px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--v3-soft); }
+.bux-row, .bux-mult { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
+.bux-lab { display: grid; gap: 2px; }
+.bux-lab strong { font: 600 16px/1.3 var(--f-sans); color: var(--v3-ink); }
+.bux-lab span { font: 400 14px/1.4 var(--f-sans); color: var(--v3-soft); }
+.bux-track { height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--v3-ink) 6%, transparent); overflow: hidden; }
+.bux-bar { display: flex; align-items: center; height: 100%; width: var(--w); padding: 0 14px; border-radius: 10px; font: 600 16px/1 var(--f-sans); background: var(--bg); color: var(--c); }
+.bux-bar--real { --bg: var(--v3-stone-bg); --c: var(--v3-stone); }
+.bux-bar--sim { --bg: var(--v3-ship-bg); --c: var(--v3-ship); }
+.bux-mult > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bux-pill { padding: 4px 12px; border-radius: 999px; font: 600 15px/1.4 var(--f-sans); background: var(--v3-note-bg); color: var(--v3-note); }
+.bux-mult small { font: 400 14px/1.4 var(--f-sans); color: var(--v3-soft); }
+
+/* Sources, skills, outputs diagram */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 12px; align-items: start; padding: 28px 24px; border: 1px solid var(--v3-rule); border-radius: 16px; background: var(--v3-card); }
+.flow-col { display: grid; gap: 10px; min-width: 0; }
+.flow-h { font: 500 12px/1.65 var(--f-sans); letter-spacing: .1em; color: var(--v3-soft); }
+.flow-node { display: grid; gap: 2px; padding: 10px 12px; border-radius: 8px; background: var(--bg); color: var(--c); }
+.flow-node strong { font: 600 14px/1.35 var(--f-sans); }
+.flow-node span { font: 400 12px/1.4 var(--f-sans); }
+.flow-node--key { border: 1.5px solid var(--c); }
+.flow-arrow { padding-top: 112px; color: var(--v3-soft); }
+.flow-arrow svg { display: block; width: 24px; height: 24px; }
+.t-cut { --bg: var(--v3-cut-bg); --c: var(--v3-cut); }
+.t-lilac { --bg: var(--v3-lilac-bg); --c: var(--v3-lilac); }
+.t-stone { --bg: var(--v3-stone-bg); --c: var(--v3-stone); }
+.t-link { --bg: var(--v3-link-bg); --c: var(--v3-link); }
+.t-note { --bg: var(--v3-note-bg); --c: var(--v3-note); }
+.t-ship { --bg: var(--v3-ship-bg); --c: var(--v3-ship); }
+.t-aqua { --bg: var(--v3-aqua-bg); --c: var(--v3-aqua); }
+.t-coral { --bg: var(--v3-coral-bg); --c: var(--v3-coral); }
+
+/* Skill cards */
+.skill-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 8px; }
+.skill-card { display: grid; gap: 10px; align-content: start; padding: 20px; border: 1px solid var(--v3-rule); border-radius: 12px; background: var(--v3-card); min-width: 0; }
+.skill-chip { justify-self: start; padding: 3px 8px; border-radius: 999px; font: 500 12px/1.4 var(--f-sans); letter-spacing: .04em; background: var(--bg); color: var(--c); }
+.skill-name { font: 600 18px/1.3 var(--f-sans); color: var(--v3-ink); }
+.skill-id { font: 400 12px/1.4 "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--v3-soft); overflow-wrap: anywhere; }
+.skill-desc { font: 400 15px/1.55 var(--f-sans); color: var(--v3-body); }
+
+/* Equations */
+.eq { max-width: none; margin: 8px 0; padding: 22px 24px 26px; display: grid; gap: 14px; border: 1px solid color-mix(in srgb, var(--v3-link) 22%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--v3-link-bg) 38%, var(--v3-card)); }
+.eq-title { font: 600 22px/1.2 var(--f-sans); letter-spacing: -.01em; color: var(--v3-ink); }
+.eq-rows { display: grid; gap: 12px; }
+.eq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
+.eq-pair { display: inline-flex; align-items: center; gap: 8px; }
+.eq-op { font: 500 22px/1 var(--f-sans); color: var(--v3-soft); }
+.term { padding: 9px 12px; border-radius: 10px; font: 600 15px/1.3 var(--f-sans); background: var(--bg); color: var(--c); }
+.term sup { font-size: .7em; }
+.eq-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border: 1.5px dashed color-mix(in srgb, var(--v3-ink) 30%, transparent); border-radius: 14px; }
+.eq-note { font: 400 14px/1.5 var(--f-sans); color: var(--v3-soft); }
+.figs-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.fig-narrow img { max-width: 560px; }
+.cs figcaption strong { font-weight: 600; color: var(--v3-ink); }
+@media (max-width: 640px) {
+  .flow { grid-template-columns: 1fr; padding: 20px 16px; }
+  .flow-arrow { padding-top: 0; justify-self: center; transform: rotate(90deg); }
+  .skill-cards { grid-template-columns: 1fr; }
+  .bux { padding: 18px 16px; }
+  .bux-row, .bux-mult { grid-template-columns: 1fr; gap: 6px; }
+  .eq { padding: 18px 16px 20px; }
+  .dek { font-size: 18px; }
+  .figs-2 { grid-template-columns: 1fr; }
+  .block .keys, .factors li { font-size: 17px; }
+}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpkdei2ymc");
+</script>
+</head>
+<body>
+<header class="masthead masthead--case">
+  <p class="crumb"><a href="index.html">← Home</a><span class="sep">/</span><a class="here" href="index.html#side-projects">Side Projects</a></p>
+  <nav aria-label="Elsewhere">
+    <a href="https://www.linkedin.com/in/danpitrowiski/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="Daniel%20Pitrowiski%20-%20Senior%20Product%20Designer.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg></button>
+  </nav>
+</header>
+
+<nav class="rail" aria-label="Contents">
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#problem">The problem</a></li>
+    <li><a href="#rules">Rules and implications</a></li>
+    <li><a href="#data">Knowledge is power</a></li>
+    <li><a href="#engine">How to think like me</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#learned">What I learned</a></li>
+  </ol>
+</nav>
+
+<main class="cs cs--article">
+  <figure class="lead-media">
+    <video autoplay muted loop playsinline preload="metadata" poster="images/v3/article-ai-front-office-hero.jpg" aria-label="Animation: the question “Shohei Ohtani 2@20.5?” is typed to Claude, Claude thinks, then a red X appears with the answer “Overvalued by -$20M. Reject the trade.”">
+      <source src="images/v3/article-ai-front-office-hero.mp4" type="video/mp4">
+    </video>
+  </figure>
+
+  <header id="overview">
+    <h1 class="h1--short">Designing an AI front office for my sim baseball league</h1>
+    <p class="dek">How I turned a complex system into a set of rules and skills the AI can understand.</p>
+    <p class="meta-line">Side project · December 2026</p>
+  </header>
+
+  <hr class="divider">
+  <section class="block" id="problem" aria-labelledby="h-problem">
+    <h2 id="h-problem">The problem</h2>
+    <p><b>The Monte Ward simulation baseball league is as close to being a baseball General Manager as you can get</b>. It’s complex, time-intensive, and difficult to master.</p>
+    <p>There are 24 teams, each with its own manager, and we simulate 162 games a year using Diamond Mind Baseball software. Unlike most fantasy baseball, which focuses only on a few batting and pitching stats, a sim considers everything about a player. Defense, baserunning, bunting, arm strength, everything.</p>
+    <p>To be an effective General Manager, there are three keys:</p>
+    <ol class="keys">
+      <li><b>How to Play.</b> Understand the rules and strategies around them. And how those effect decision making.</li>
+      <li><b>Data.</b> Have access to reliable stats and data to make the most informed decision.</li>
+      <li><b>Structured Thinking.</b> It needed to know how to evaluate problems like I would.</li>
+    </ol>
+    <p>This is what I taught my AI front office to do, so hopefully I can spend less time in my already gigantic Google Sheet and more time managing the team.</p>
+    <figure>
+      <img src="images/ai-front-office/roster-sheet.jpg" alt="My team's roster in Google Sheets: contracts by year, platoon splits, plate appearances and projected WAR for each player" width="1600" height="877" loading="lazy" data-zoom="images/ai-front-office/roster-sheet.jpg">
+      <figcaption>My already gigantic Google Sheet.</figcaption>
+    </figure>
+    <p>Here is the whole system. Sources feed skills, and the skills produce the answers I act on.</p>
+    <div class="flow" role="img" aria-label="Diagram. Sources: the classifieds board, Baseball America, MLB Pipeline and FanGraphs, contracts and rules, and fielding ratings. They feed three skills: Classifieds Tracker, Prospect Rankings Hub and Trade Eval. The skills produce outputs: Monte Players Available, Capital All Ranks, and the trade verdict.">
+      <div class="flow-col" aria-hidden="true">
+        <p class="flow-h">Sources</p>
+        <div class="flow-node t-cut"><strong>Classifieds board</strong><span>trade posts</span></div>
+        <div class="flow-node t-lilac"><strong>BA, MLB Pipeline, FanGraphs,</strong><span>rankings and articles</span></div>
+        <div class="flow-node t-stone"><strong>Contracts + rules</strong><span>league-rules</span></div>
+        <div class="flow-node t-stone"><strong>Fielding ratings</strong><span>sim-ratings</span></div>
+      </div>
+      <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M13 18L19 12L13 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="flow-col" aria-hidden="true">
+        <p class="flow-h">Skills</p>
+        <div class="flow-node t-cut"><strong>Classifieds Tracker</strong><span>tracks players mentioned as available</span></div>
+        <div class="flow-node t-lilac"><strong>Prospect Rankings Hub</strong><span>merge into one workbook</span></div>
+        <div class="flow-node t-link flow-node--key"><strong>Trade Eval</strong><span>surplus value, odds</span></div>
+      </div>
+      <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M13 18L19 12L13 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="flow-col" aria-hidden="true">
+        <p class="flow-h">Outputs</p>
+        <div class="flow-node t-note"><strong>Monte Players Available</strong><span>value per listed player</span></div>
+        <div class="flow-node t-note"><strong>Capital · All Ranks</strong><span>every ranking, one tab</span></div>
+        <div class="flow-node t-ship"><strong>Trade verdict</strong><span>hold vs. ask, both sides</span></div>
+      </div>
+    </div>
+    <p>Three skills do most of the work:</p>
+    <div class="skill-cards">
+      <div class="skill-card t-link"><span class="skill-chip">Engine</span><p class="skill-name">Trade Eval</p><p class="skill-id">mwbl-trade-eval</p><p class="skill-desc">Prices every player as surplus value: WAR-based production minus contract cost, adjusted for team control and age.</p></div>
+      <div class="skill-card t-lilac"><span class="skill-chip">Data layer</span><p class="skill-name">Prospect Rankings Hub</p><p class="skill-id">prospect-rankings-hub</p><p class="skill-desc">Pulls Baseball America, MLB Pipeline, FanGraphs, and more into one workbook.</p></div>
+      <div class="skill-card t-cut"><span class="skill-chip">Feed</span><p class="skill-name">Classifieds Tracker</p><p class="skill-id">mwbl-classifieds-tracker</p><p class="skill-desc">Tracks the league trade board and does an in-depth evaluation of each player.</p></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="rules" aria-labelledby="h-rules">
+    <h2 id="h-rules">Rules and implications</h2>
+    <p>This has been one of the simplest skills to teach the AI agent but time-consuming. In the skills, the rules were added as a reference. While it understood the basics of the rules, it struggled with the implications of those rules. This is where I needed to teach it strategy.</p>
+    <figure class="fig-narrow">
+      <img src="images/ai-front-office/playing-time-rules.jpg" alt="The league rules on playing time limits: hitters are capped at 150% of their real plate appearances, and 400 plate appearances in MLB earns full-time starts" width="1190" height="384" loading="lazy">
+      <figcaption>The playing time rules, straight from the league constitution.</figcaption>
+    </figure>
+    <p>For instance, there is a rule that a player’s usage is capped at 150% of a hitter's real-life plate appearances, except in the playoffs, where anyone with 400 or more can play every day. To the AI this was just a true or false statement. Check the count of plate appearances, then return what the rule says. The strategy it missed was understanding the implication of that.</p>
+    <p>Normally in MLB, if a player plays all year, they might get 600 plate appearances. But if our simulation says 400 and 600 are basically the same, then a player's value needs to be normalized. Not to what they did in the real world, but to what they can be expected to do in the simulation.</p>
+    <p>Within the skills I’ve taught the AI, it now will look at a player like Byron Buxton, who had 408 plate appearances and was valued at 2.6 WAR (Wins Above Replacement) and adjust it. For Buxton, given some luck avoiding injuries, he could produce 150% of his real-life value, or 3.9 WAR.</p>
+    <div class="bux" role="img" aria-label="Byron Buxton in real life: 408 plate appearances and 2.6 WAR. In the sim, with the 150 percent usage rule: 612 plate appearances and 3.9 WAR.">
+      <p class="bux-title" aria-hidden="true">Byron Buxton</p>
+      <div class="bux-row" aria-hidden="true"><div class="bux-lab"><strong>Real life</strong><span>408 PA</span></div><div class="bux-track"><span class="bux-bar bux-bar--real" style="--w:66.7%">2.6 WAR</span></div></div>
+      <div class="bux-mult" aria-hidden="true"><span></span><div><span class="bux-pill">× 1.5</span><small>150% usage rule, if he stays healthy</small></div></div>
+      <div class="bux-row" aria-hidden="true"><div class="bux-lab"><strong>In the sim</strong><span>612 PA</span></div><div class="bux-track"><span class="bux-bar bux-bar--sim" style="--w:100%">3.9 WAR</span></div></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="data" aria-labelledby="h-data">
+    <h2 id="h-data">Knowledge is power</h2>
+    <p>To make the best decision the AI and I need data. Luckily I knew which data was most important when it came to decision-making. So the AI didn't need to know everything. This was important for two reasons. First, the less data the AI needs to consider, the cheaper the queries, which always matters. Second, it simplified the AI analysis I wanted. In experimenting, too much data led to the AI making arguments about player stats that weren’t that important. But because I fed that data into the model, it tried to use it. Now that it’s simpler, the output has been much better.</p>
+    <p>For season stats, which can be the largest reference, I use a JSON file. It references 867 players using 11 variables last year and 13 variables this year.</p>
+    <div class="figs-2">
+      <figure>
+        <img src="images/ai-front-office/players-2025-json.jpg" alt="The mwbl-trade-eval skill's players-2025.json file, listing hitters with offensive WAR, plate appearances, age and platoon splits" width="1600" height="1579" loading="lazy" data-zoom="images/ai-front-office/players-2025-json.jpg">
+        <figcaption><strong>Last year.</strong> 11 variables per player.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/ai-front-office/players-2026-json.jpg" alt="The skill's players-2026.json file, with notes on how each field was built and the player and MLB ID fields added this year" width="1600" height="1541" loading="lazy" data-zoom="images/ai-front-office/players-2026-json.jpg">
+        <figcaption><strong>This year.</strong> 13 variables per player.</figcaption>
+      </figure>
+    </div>
+    <p>For player projections, the file is a CSV that is simply projected WAR and naming references. I expect this CSV to grow as more projections come in, so I keep it separate and update it regularly.</p>
+    <figure class="fig-narrow">
+      <img src="images/ai-front-office/projections-csv.jpg" alt="The projections-2027.csv file: Steamer and OOPSY projected WAR next to each player's name and ID" width="1600" height="1608" loading="lazy" data-zoom="images/ai-front-office/projections-csv.jpg">
+      <figcaption>Projected WAR from two systems, kept in its own file.</figcaption>
+    </figure>
+    <p>To stay up to date on new data, I’ve created a set of skills I’ve combined into one called the “prospect-rankings-hub”. This is my skill that has been taught which sites to visit to capture data, what specifically to gather, and how to organize it. This is a task I used to do manually myself. I know how tedious it can be but also how valuable it is for making decisions.</p>
+    <p>The result is one sheet where I can view all rankings from every source at once. This lets me make the most informed decision easily at any time. And it also gives the AI an additional resource to reference that I curated myself.</p>
+    <figure>
+      <img src="images/ai-front-office/all-ranks-sheet.jpg" alt="The All Ranks sheet: each prospect with rankings from Baseball America and other sources, the article that mentioned them, future value and risk" width="1600" height="649" loading="lazy" data-zoom="images/ai-front-office/all-ranks-sheet.jpg">
+      <figcaption>One sheet with every prospect ranking side by side. Easy to read.</figcaption>
+    </figure>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="engine" aria-labelledby="h-engine">
+    <h2 id="h-engine">How to think like me</h2>
+    <p>The skill that I’ve spent the most time and effort building is the Trade Evaluation Skill. Its goal is to evaluate a player's value and boil it down to one number: surplus trade value in $M, which is often negative.</p>
+    <p>For context, the salary cap of the league is $75M. And the general baseline assumption of the league is that a player is worth $2M per WAR. A player like Bobby Witt Jr., who had 7 WAR this year, is worth at least $14M.</p>
+    <figure class="fig-narrow">
+      <img src="images/ai-front-office/trade-values.jpg" alt="A list of players with their contract and trade value in millions, from Anthony Eyanson at +$19.00M down to Trevor Rogers at +$13.80M" width="928" height="658" loading="lazy">
+      <figcaption>Trade value in $M, one number per player.</figcaption>
+    </figure>
+    <p>In practice, the worth of a player depends on a lot of factors and is never as simple as 2x. Here is what my equation looks like.</p>
+    <div class="eq" role="img" aria-label="Player surplus equals production plus star bonus plus cap efficiency plus future production times 0.85 to the power k, minus contract.">
+      <p class="eq-title" aria-hidden="true">Player surplus =</p>
+      <div class="eq-rows" aria-hidden="true">
+        <div class="eq-row">
+          <span class="term t-ship">production</span>
+          <span class="eq-pair"><span class="eq-op">+</span><span class="term t-note">star bonus</span></span>
+          <span class="eq-pair"><span class="eq-op">+</span><span class="term t-aqua">cap efficiency</span></span>
+          <span class="eq-pair"><span class="eq-op">+</span><span class="term t-lilac">future production × 0.85<sup>k</sup></span></span>
+        </div>
+        <div class="eq-row eq-row--neg">
+          <span class="eq-pair"><span class="eq-op">−</span><span class="term t-cut">contract</span></span>
+        </div>
+      </div>
+    </div>
+    <p>Here are some of the factors that go into the equation:</p>
+    <ul class="factors">
+      <li style="--c:var(--v3-ship)"><strong>Normalize playing time.</strong> A 686 PA season isn't worth much more than 400 PA in the sim, so hitters are scaled up from 400 PA, capped by the league's 150% usage rule.</li>
+      <li style="--c:var(--v3-note)"><strong>Stars.</strong> 24 teams fill fewer spots than MLB, so free talent is better. There is more of a premium on the stars.</li>
+      <li><strong>Asking price and hold price.</strong> “Hold” is what a player is worth to me. “Asking price” is what a contender would pay. Trade talks open at the “asking price,” and if a trade is below my “Hold” value, it’s rejected.</li>
+      <li style="--c:var(--v3-lilac)"><strong>Future years.</strong> Projected production minus cost of the future contract with an aging curve.</li>
+      <li style="--c:var(--v3-aqua)"><strong>Better teams prioritize smaller contracts.</strong> The lower the contract, the more appealing it becomes to teams who need to maximize value per salary spent.</li>
+    </ul>
+    <div class="eq" role="img" aria-label="Prospect value equals future value grade times risk, minus years until promotion times hold cost.">
+      <p class="eq-title" aria-hidden="true">Prospect value =</p>
+      <div class="eq-rows" aria-hidden="true">
+        <div class="eq-row">
+          <span class="term t-lilac">future value (FV) grade or Top 100 tier value rank</span><span class="eq-op">×</span><span class="term t-coral">risk</span>
+        </div>
+        <div class="eq-row eq-row--neg">
+          <span class="eq-pair"><span class="eq-op">−</span><span class="term t-aqua">years until promotion</span></span><span class="eq-op">×</span><span class="term t-stone">hold cost</span>
+        </div>
+      </div>
+    </div>
+    <ul class="factors">
+      <li style="--c:var(--v3-coral)"><strong>Prospects get odds.</strong> Each prospect shows a chance to produce, to be a backup, or to give next to nothing, instead of a single hopeful price.</li>
+      <li style="--c:var(--v3-stone)"><strong>Hold cost.</strong> Prospects who are 18 are statistically at least five years away from producing. Holding a roster spot has its own cost.</li>
+    </ul>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="results" aria-labelledby="h-results">
+    <h2 id="h-results">Results</h2>
+    <p>Overall, the AI is saving me time and serves as a sounding board for ideas. While I’m still improving it regularly, it has most of the fundamentals covered, so my focus is now on depth.</p>
+    <p>In the beginning, there were a lot of false conclusions, and the model strayed from the facts. Because MLB players are so well known, the AI would sometimes search the web for more information about a player and return unreliable data. The more I’ve expanded the skills, the more it stays focused.</p>
+    <p>Next, I plan to gather more data about player value that captures how the market values players in the moment. It’s tough to look backward and analyze based on what we know now.</p>
+    <p>For fun, I’m also building a website that brings all of this work together, so I can manage my team in one place with all the advanced data.</p>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="learned" aria-labelledby="h-learned">
+    <h2 id="h-learned">What I learned</h2>
+    <p><strong>Improving your AI model never ends.</strong></p>
+    <p>From my experience building out this set of skills and continuing to improve them, I’ve definitely come to appreciate the value of knowing a subject thoroughly before teaching an agent. While an AI can figure out a lot on its own, that only gets you to average intelligence. I think the edge has come from teaching it to go beyond that surface-level understanding.</p>
+    <p>Of course, I see how this type of system could be extremely helpful at work. Design MCPs are the equivalent of what I’ve created here. But I see the value going beyond that, and including bringing in user analytics, company KPIs, product strategy, and more all into a set of skills that make every decision smarter. Especially when you know the process well enough that you can tell the AI only the most important facts and leave out the noise.</p>
+    <p>I’m looking forward to building this type of system at my next product design role. And I expect it will be a slow, thorough, and ultimately very valuable exercise.</p>
+  </section>
+
+  <nav class="page-nav" aria-label="More projects">
+    <a href="index.html#side-projects">← All side projects</a>
+    <a class="next-link" href="index.html">See the portfolio →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">© Daniel Pitrowiski 2026 · <a href="mailto:danpitrowiski@gmail.com">danpitrowiski@gmail.com</a></footer>
+<script src="js/lightbox.js"></script>
+<script src="js/v3.js"></script>
+<script src="js/danai.js" defer></script>
+<script data-goatcounter="https://danpitrowiski.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
