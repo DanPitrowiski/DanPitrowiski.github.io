@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Case study: running the Wootric design system as a team of one, from the color palette and component libraries to survey QA across every channel.">
+<meta property="og:title" content="Running a design system as a team of one">
+<meta property="og:description" content="Case study by Daniel Pitrowiski, Lead Product Designer at Wootric.">
+<meta property="og:image" content="https://danpitrowiski.github.io/images/v3/hero-design-system.jpg">
+<meta property="og:type" content="article">
+<title>Running a design system as a team of one · Daniel Pitrowiski</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon-16x16.png">
+<link rel="apple-touch-icon" href="images/favicons/apple-icon-180x180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/style-v3.css">
+<link rel="stylesheet" href="css/danai.css">
+<style>
+  /* Tall, narrow screenshots (palette, type scale, survey components): keep them readable without filling the column */
+  .cs--framed .fig-tall .shot-frame > img { max-width: 440px; margin-inline: auto; }
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpkdei2ymc");
+</script>
+</head>
+<body>
+<header class="masthead masthead--case">
+  <p class="crumb"><a href="index.html">← Home</a><span class="sep">/</span><a class="here" href="index.html#case-studies">Case Studies</a></p>
+  <nav aria-label="Elsewhere">
+    <a href="https://www.linkedin.com/in/danpitrowiski/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="Daniel%20Pitrowiski%20-%20Senior%20Product%20Designer.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg></button>
+  </nav>
+</header>
+
+<nav class="rail" aria-label="Contents">
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#measuring">Measuring & iterating</a></li>
+    <li><a href="#devices">Survey design system</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#acquired">After Wootric was acquired</a></li>
+    <li><a href="#next-team">Takeaways</a></li>
+  </ol>
+</nav>
+
+<main class="cs cs--framed">
+  <figure class="lead-media">
+    <video autoplay muted loop playsinline preload="metadata" poster="images/v3/hero-design-system.jpg" aria-label="Animation: the CXI design system sits beside a blank screen. Its components, from the top nav and dashboard toolbar to score displays, tables and charts, fly over one by one and build the Executive Dashboard with NPS, CSAT, CES and Response Count reports. The view zooms in on the NPS report as it switches between line, bar and pie charts, then opens Comments and scrolls to a positive comment.">
+      <source src="images/v3/hero-design-system.mp4" type="video/mp4">
+    </video>
+  </figure>
+
+  <h1>Running a design system as a team of one</h1>
+
+  <dl class="facts facts--4">
+    <div><dt>Company</dt><dd>Wootric (acquired by InMoment)</dd></div>
+    <div><dt>My role</dt><dd>Solo Lead Product Designer and QA</dd></div>
+    <div><dt>Built with</dt><dd>Figma</dd></div>
+    <div><dt>Ratio</dt><dd>1 designer to 10 developers</dd></div>
+  </dl>
+
+  <section class="block" id="overview" aria-labelledby="h-overview">
+    <p>In a startup the goal is efficiency. You need to understand how to maximize your output while minimizing the time it takes. All while keeping quality and consistency.</p>
+    <p>A design system is one of the best ways to maintain that quality and consistency. The challenge is balancing the time to maintain one.</p>
+    <h2 id="h-overview">Overview</h2>
+    <p>At Wootric I was the solo designer working with 10 developers, a CEO who was a developer herself, and marketing. My design files covered our responsive web dashboards, surveys on every channel (web, email, iOS, Android, SMS, and more), system emails, our landing page and marketing assets. My Figma files were the design system.</p>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/wootric-design-system/site-map.png" alt="The Wootric site map in Figma: every page of CXInsights, the Survey Dashboard and Settings shown as thumbnails linked by navigation lines, plus panels for the account launcher, a legend, a relationship map between the apps, and the integrations for sending data, triggering surveys, email templates and single sign-on" loading="lazy" data-zoom width="1109" height="1071">
+        <figcaption>Wootric site map</figcaption>
+      </div>
+    </figure>
+    <p>While startups are fast and require an agile approach, a design system is the foundation you come back to. Its goal is to keep everyone aligned on a vision.</p>
+    <p>Here’s what it covered:</p>
+    <p>A <strong>color palette</strong> the whole company agreed on. Thank you, InMoment, for adding a few colors.</p>
+    <figure class="fig-tall">
+      <div class="shot-frame">
+        <img src="images/wootric-design-system/color-palette.png" alt="The Wootric color palette: neutrals, Orca, blues, CES teal, promoter green, yellow, warning, red and CXI purple, each with its hex value and where it’s used" loading="lazy" data-zoom width="603" height="1254">
+      </div>
+    </figure>
+    <p>A consistent <strong>type scale</strong> that worked across the product.</p>
+    <figure class="fig-tall">
+      <div class="shot-frame">
+        <img src="images/wootric-design-system/typography.png" alt="The type scale in IBM Plex Sans, from Display / Score down to Label / Micro and Nav / Tab, with size, weight and line height for each style" loading="lazy" data-zoom width="526" height="1196">
+      </div>
+    </figure>
+    <p>A <strong>component library</strong> that outlines variations, where to use them, and expedites future work.</p>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/wootric-design-system/app-components.png" alt="The Figma component library for the Wootric app, organized into sections: logo, NPS, CSAT and CES, integration logos, icons, navigation, buttons and form controls, filters, tables, cards, status, overlays, web surveys and CXI" loading="lazy" data-zoom width="1732" height="870">
+      </div>
+    </figure>
+    <p>For Wootric there was one component library for the app and another for the survey designs.</p>
+    <figure class="fig-tall">
+      <div class="shot-frame">
+        <img src="images/wootric-design-system/survey-components.png" alt="Survey components grouped by channel: desktop web, mobile web, email desktop, email mobile, iOS and Android" loading="lazy" data-zoom width="524" height="957">
+      </div>
+    </figure>
+    <p>Lastly, <strong>QA for consistency</strong>. This might not be true of how most design systems are maintained. But for our surveys that would run across a huge variety of channels, without QA we couldn’t be sure of our work.</p>
+  </section>
+
+  <hr class="divider">
+
+  <section class="block" id="process" aria-labelledby="h-process">
+    <h2 id="h-process">Process</h2>
+    <p>This is how our typical process would go in a given sprint and how it would include the design system.</p>
+    <ol class="items items--numbered">
+      <li><strong>New design</strong> is required.</li>
+      <li><strong>Iterate</strong> through design ideas using the design system where applicable.</li>
+      <li><strong>Get feedback</strong>, and break away from existing components or styles if needed.</li>
+      <li><strong>Finalize design.</strong></li>
+      <li><strong>Discuss with Engineering</strong> any component changes or new styles.</li>
+      <li><strong>Create story</strong> and add links to Figma.</li>
+      <li><strong>QA</strong> feature before release and make sure it aligns with designs.</li>
+      <li><strong>Update design system</strong> once everything is finalized and the feature is released.</li>
+    </ol>
+    <p>Since I joined, I ran the sprint planning meetings and created most of the cards in our backlog. For me, it’s all about good communication. The links to designs were always in the card, and I sat with the engineers daily.</p>
+    <p>Updating the design system was often left until after the feature was released, so any last-minute changes we made in development could be captured.</p>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="measuring" aria-labelledby="h-measuring">
+    <h2 id="h-measuring">Measuring & iterating</h2>
+    <h3>Qualitative</h3>
+    <p>For Wootric, we were the company that made surveys for our customers’ users. So we made sure we were always in touch with our user base and getting a constant pulse of feedback. It was important for us to hear from our customers and act on their feedback.</p>
+    <p>When customers shared a problem, we made time to discuss it and solved it with design, code, or more conversations with users.</p>
+    <h3>Quantitative</h3>
+    <p>Our main goals were these:</p>
+    <ul class="items items--bullets">
+      <li>Reduce friction for common workflows.</li>
+      <li>Catch poor user experiences users don’t report.</li>
+      <li>Make engineering more efficient.</li>
+      <li>Optimize QA to catch issues and design inconsistencies before release.</li>
+    </ul>
+    <p>FullStory was the main resource for measuring the experience in the app.</p>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="devices" aria-labelledby="h-devices">
+    <h2 id="h-devices">Survey design system: uniform across devices</h2>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/wootric-design-system/all-channels-survey.png" alt="The same survey follow-up question on iOS, Android, mobile web, email mobile, desktop web and email desktop" loading="lazy" data-zoom width="1523" height="971">
+        <figcaption>Examples of how Wootric surveys looked across channels.</figcaption>
+      </div>
+    </figure>
+    <p>The hardest consistency to maintain was across our surveys. Our customers could run surveys across all these channels:</p>
+    <ul class="items items--bullets">
+      <li>In-app web</li>
+      <li>In-app mobile web</li>
+      <li>Email</li>
+      <li>iOS (in-app)</li>
+      <li>Android (in-app)</li>
+      <li>SMS</li>
+      <li>WhatsApp</li>
+      <li>In-line HTML</li>
+    </ul>
+    <p>The expectation was that no matter where a survey appeared, it would be a cohesive experience.</p>
+    <p>Each channel has its own limits, from a phone keyboard covering half the screen to email clients that strip out code.</p>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/wootric-design-system/mobile-web-across-devices.png" alt="Considerations: the original mobile web survey design compared with iPhone X and newer, iPhone 6/7/8, iPhone 5, and iPhone 5 with the keyboard open" loading="lazy" data-zoom width="1920" height="1080">
+        <figcaption>The mobile web survey on different iPhones, and with the keyboard open.</figcaption>
+      </div>
+    </figure>
+    <p>I ran production QA myself, so I worked closely with developers. Together we built a testing environment that made QA faster, let us turn survey features on and off with a toggle, and helped us debug customers’ accounts when they reported survey issues.</p>
+    <p>It’s hard to appreciate how large our QA could be for even a minor change. There were 5 main types of surveys, 10 features to toggle on/off, Mac and Windows, iPhones and Androids of different sizes, and at least 3 main web browsers. And the survey could appear in landscape. <strong>Over 1,000 scenarios to test</strong>.</p>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/wootric-design-system/qa-matrix.png" alt="The NPS survey QA matrix in Google Sheets: survey variations down the side, and Mac, Windows and Android browsers across the top, split into small and large mobile screens, with Pass and Fail results" loading="lazy" data-zoom width="1957" height="914">
+        <figcaption>The QA matrix for NPS surveys. Each survey variation links to its test page.</figcaption>
+      </div>
+    </figure>
+    <p>A design system could only take our survey design so far. QA was the polish.</p>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="outcomes" aria-labelledby="h-outcomes">
+    <h2 id="h-outcomes">Outcomes</h2>
+    <p>Our design system evolved over time, with successes and some issues along the way.</p>
+    <h3 class="h-pos">Positives</h3>
+    <ul class="items items--bullets">
+      <li><strong>Resource.</strong> It was a great resource for developers. Whenever a developer asked a design question, it was the place people pointed to.</li>
+      <li><strong>Efficient.</strong> When designs had short deadlines, it made getting to final screens much faster.</li>
+      <li><strong>Team cohesion.</strong> It was easier to talk about design with everyone once we had a standard to follow.</li>
+    </ul>
+    <h3 class="h-neg">Issues</h3>
+    <ul class="items items--bullets">
+      <li><strong>Code vs. design.</strong> Quite often the code and the design would get out of sync. Problems like that could snowball. Creating a list of all the small changes is nice but it may never get prioritized. Then it’s an open question: should the design reflect what’s in production, or stay true to the original design?</li>
+      <li><strong>Scope.</strong> Sometimes components would be scoped down to save time. Or updates that were purely UI would be pushed to later. Keeping track of that in design was difficult.</li>
+      <li><strong>Time.</strong> For me, there was only so much time in the day to finish tasks and keep things tidy. A clean design system is time-consuming work.</li>
+    </ul>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="acquired" aria-labelledby="h-acquired">
+    <h2 id="h-acquired">After Getting Acquired</h2>
+    <figure class="fig-group">
+      <div class="figs-3">
+        <figure>
+          <div class="shot-frame">
+            <img src="images/wootric-design-system/design-principles.png" alt="Guiding Design Principles: Human, Consistent, Accessible, Performant and Mobile, each with three short guidelines and an illustration" loading="lazy" data-zoom width="2040" height="1203">
+          </div>
+        </figure>
+        <figure>
+          <div class="shot-frame">
+            <img src="images/wootric-design-system/inmoment-personas.jpg" alt="Eight InMoment personas on cards, each with a role, whether they are internal or external, a character name and a short description: Program Manager/Owner, InMoment Specialists, Executive Stakeholder, Sales, Field Employee, Field Manager, Data Analyst and Technology Specialist" loading="lazy" data-zoom width="1962" height="1160">
+          </div>
+        </figure>
+        <figure>
+          <div class="shot-frame">
+            <img src="images/wootric-design-system/ux-kanban.jpg" alt="UX Kanban Board: a Jira Kanban board on a laptop, with its five stages listed beside it: Backlog, Ready, In Progress, Review and Done" loading="lazy" data-zoom width="2050" height="1203">
+          </div>
+        </figure>
+      </div>
+      <figcaption>New guiding design principles, InMoment personas and UX Kanban board.</figcaption>
+    </figure>
+    <p>After getting acquired, my design system remained, and I maintained it, but a lot changed. My time was now split between Wootric and InMoment. Some shared components were added to Storybook. And user personas became blurred between us.</p>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="next-team" aria-labelledby="h-next">
+    <h2 id="h-next">Takeaways</h2>
+    <p>With the new age of AI, I think design systems have changed a lot. I plan to reflect on how they’ve changed in another case study. But here’s what I learned that I’ll take forward with me.</p>
+    <ul class="items items--bullets">
+      <li><strong>Source of truth.</strong> Treat the design system as the source of truth and the design as an open canvas. There needs to be room to experiment without fear of changing your system.</li>
+      <li><strong>Inform your decisions with data.</strong> Qualitative, quantitative, and, if you can, seeing it with your own eyes.</li>
+      <li><strong>Align code and design</strong> so an update on one is reflected in the other.</li>
+      <li><strong>An AI design system.</strong> Utilize AI to keep design principles consistent and expedite design exploration.</li>
+    </ul>
+    <p>I’m looking forward to bringing my design principles and thinking to a new design system.</p>
+  </section>
+
+  <nav class="page-nav" aria-label="More case studies">
+    <a href="index.html#case-studies">← All case studies</a>
+    <a class="next-link" href="ai-auto-tagging.html">Next: Building trust in AI auto-tagging →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">© Daniel Pitrowiski 2026 · <a href="mailto:danpitrowiski@gmail.com">danpitrowiski@gmail.com</a></footer>
+<script src="js/lightbox.js"></script>
+<script src="js/v3.js"></script>
+<script src="js/danai.js" defer></script>
+<script data-goatcounter="https://danpitrowiski.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

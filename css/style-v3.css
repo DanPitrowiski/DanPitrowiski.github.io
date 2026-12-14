@@ -289,6 +289,10 @@ a.row-hit:hover { text-decoration: none; }
 .cs .stat-num, .cs .ask, .cs .review p, .cs .quote-card p, .cs .pull p { color: var(--v3-ink); }
 .items--bullets { list-style: disc; padding-left: 1.3em; }
 .items--bullets li::marker { color: var(--v3-ink); }
+.items--numbered { list-style: decimal; padding-left: 1.3em; }
+.items--numbered li::marker { color: var(--v3-ink); font-weight: 600; }
+.block h3.h-pos { color: var(--v3-ship); }
+.block h3.h-neg { color: var(--v3-coral); }
 
 /* Quotes: one block everywhere. A highlight (single quote) and a smaller group size. */
 .pull { max-width: 680px; padding: 2px 0 2px 28px; border-left: 2px solid var(--v3-ink); }
@@ -382,6 +386,9 @@ a.row-hit:hover { text-decoration: none; }
 /* Two figures side by side, each with its own caption */
 .figs-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .figs-2 figure { margin-top: 8px; }
+.figs-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.figs-3 figure { margin-top: 8px; }
+.cs--framed .fig-group > figcaption { margin-top: 12px; text-align: center; color: var(--shot-caption); }
 .press .plain { font: 500 16px/1.4 var(--f-sans); color: var(--v3-ink); }
 .pull cite a { color: var(--v3-link); }
 
@@ -607,7 +614,7 @@ body.lb-lock { overflow: hidden; }
   .block > p:not([class]), .items li, .decisions li { font-size: 17px; }
   .pull p { font-size: 20px; }
   .pull--sm p { font-size: 17px; }
-  .grid-2, .grid-3, .reviews, .fig-pair .pair, .figs-2 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .reviews, .fig-pair .pair, .figs-2, .figs-3 { grid-template-columns: 1fr; }
   .layer { grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; }
   .layer .d { grid-column: 2; }
   .objective { gap: 16px; }

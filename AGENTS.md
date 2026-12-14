@@ -15,13 +15,14 @@ Instructions for AI coding agents working on danpitrowiski.github.io, the portfo
 
 ## Pages in scope
 
-These seven pages use the current design. Only change these unless asked.
+These eight pages use the current design. Only change these unless asked.
 
 | Page | File | Type |
 |---|---|---|
 | Homepage | `index.html` | Home |
 | AI feedback analysis (Wootric CXInsights) | `cxi-ai-feedback.html` | Case study |
 | Building trust in AI auto-tagging | `ai-auto-tagging.html` | Case study |
+| Running a design system as a team of one (Wootric) | `wootric-design-system.html` | Case study |
 | Four projects @ Press Ganey | `resume-pg-forsta.html` | Case study |
 | Enthuse | `enthuse.html` | Case study |
 | What Makes a Great Designer Portfolio? | `article-great-designer-portfolio.html` | Article |

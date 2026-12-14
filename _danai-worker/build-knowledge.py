@@ -17,6 +17,7 @@ PAGES = [
     ('index', 'index.html', 'Homepage'),
     ('cxi-ai-feedback', 'cxi-ai-feedback.html', 'Case study: AI feedback analysis at Wootric (CXInsights)'),
     ('ai-auto-tagging', 'ai-auto-tagging.html', 'Case study: Building trust in AI auto-tagging'),
+    ('wootric-design-system', 'wootric-design-system.html', 'Case study: Running a design system as a team of one (Wootric)'),
     ('resume-pg-forsta', 'resume-pg-forsta.html', 'Case study: Four projects at Press Ganey'),
     ('enthuse', 'enthuse.html', 'Case study: Enthuse'),
     ('article-great-designer-portfolio', 'article-great-designer-portfolio.html', 'Article: What Makes a Great Designer Portfolio?'),
