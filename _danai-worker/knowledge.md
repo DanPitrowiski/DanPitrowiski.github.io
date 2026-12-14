@@ -95,6 +95,8 @@ Senior Product Designer @ Press Ganey
 
 - CXInsights: AI feedback analysis that helped Wootric 3× its ARR / Design and Launch
 
+- Running a design system as a team of one / Figma, Design System
+
 - Four Projects @ Press Ganey / AI, custom surveys, & web accessibility
 
 - Enthuse: 10,000 sign-ups in one launch week / iOS, Android
@@ -121,21 +123,23 @@ Practical product leadership for startups.
 
 ## Career
 
-- 2026
+- 2025-2026
 
-Qualtrics (acquired InMoment & Wootric) / Senior Product Designer
+Qualtrics/Press Ganey / Senior Product Designer
 
-Wootric was acquired by InMoment, Press Ganey, and Qualtrics.
+Wootric was acquired by InMoment in 2020, Press Ganey in 2025, and Qualtrics in 2026. Led integration as the most senior member of the team. Designed AI Active Listening for surveys.
 
 - 2020–2025
 
 InMoment (acquired Wootric) / Senior Product Designer
 
+Integrated Wootric Design System with InMoment.
+
 - 2015–2020
 
 Wootric / Lead Product Designer.
 
-Launched AI-powered CXInsights.
+Launched AI-powered CXInsights. Complex B2B CRM Dashboard.
 
 - 2013–2014
 
@@ -149,18 +153,27 @@ iOS, Android app for sports fans.
 
 ## Side projects
 
-- ### Custom AI Agent for Evaluating Trades
+- ### Designing an AI front office for my sim baseball league
 
-Originally built on Google Gemini but I have now expanded with Claude.
-
-Try it out →
+How I turned a complex system into a set of rules and skills the AI can understand.
 
 - ### Knight of the Living Dead
 
 A roguelike RPG built entirely in HTML, CSS, and jQuery.
 
-Read about it
-Play the game →
+## About
+
+Hi there, hello! 👋
+
+After work I'm usually onto a personal project. I've written 3 novels, tried standup comedy, and game design. But for now I’m focused to being a great dad.
+
+I'm also a big fan of spicy food 🌶️, long runs 🏃, and Boston sports ⚾.
+
+Z
+A
+L
+H
+E
 
 ---
 SOURCE: cxi-ai-feedback
@@ -390,9 +403,25 @@ Hover cards explain how each tag was applied and what sentiment it carries.
 
 Feedback cards went through the most iterations. They had to be easy to scan, look different where it mattered (score type, sentiment), and make tags quick to add, delete, and understand.
 
-[Image: Feedback card exploration: a feedback breakdown chart beside NPS, CSAT and CES feedback cards with tags]
+[Image: Feedback card exploration: score beside the comment, a sentiment heart dropdown inline with the tags, and survey type, email and date on the right]
 
-Feedback card explorations done with the team.
+[Image: Feedback card exploration: a colored sidebar showing the score and survey type beside the comment and tags]
+
+[Image: Feedback card exploration: a thin colored bar on the left, with the score and survey type under the comment]
+
+[Image: Feedback card exploration: a large score with an overall sentiment dropdown above the comment and tags]
+
+Everything was tried, and some were much more succesful than others.
+
+### Executive Dashboard
+
+The Executive Dashboard experiments were all about what made reports easy to read, and what would look best when our customers put them in an executive report.
+
+[Image: Executive Dashboard exploration: CSAT by pricing plan with a monthly trend chart, above tables for top country NPS scores, feedback breakdown tags and CES by tag, each with a highlighted score column]
+
+[Image: Executive Dashboard exploration: an overall NPS of 56 with detractor, passive and promoter bars, a sentiment donut for the BUGS tag, CES by tag, and a compact CSAT trend chart]
+
+[Image: CX Team dashboard exploration: NPS for each product with a monthly trend, top detractor themes over time, and CES of the most popular tags]
 
 ### Rapid prototyping
 
@@ -1022,6 +1051,196 @@ RingCentral
 “We love the fact that it automatically performs basic NPS analysis and automates the time-consuming task of organizing qualitative feedback.”
 
 Resultados Digitais
+
+---
+SOURCE: wootric-design-system
+TITLE: Case study: Running a design system as a team of one (Wootric)
+
+## Running a design system as a team of one
+
+Company
+
+Wootric (acquired by InMoment)
+
+My role
+
+Solo Lead Product Designer and QA
+
+Built with
+
+Figma
+
+Ratio
+
+1 designer to 10 developers
+
+In a startup the goal is efficiency. You need to understand how to maximize your output while minimizing the time it takes. All while keeping quality and consistency.
+
+A design system is one of the best ways to maintain that quality and consistency. The challenge is balancing the time to maintain one.
+
+## Overview
+
+At Wootric I was the solo designer working with 10 developers, a CEO who was a developer herself, and marketing. My design files covered our responsive web dashboards, surveys on every channel (web, email, iOS, Android, SMS, and more), system emails, our landing page and marketing assets. My Figma files were the design system.
+
+[Image: The Wootric site map in Figma: every page of CXInsights, the Survey Dashboard and Settings shown as thumbnails linked by navigation lines, plus panels for the account launcher, a legend, a relationship map between the apps, and the integrations for sending data, triggering surveys, email templates and single sign-on]
+
+Wootric site map
+
+While startups are fast and require an agile approach, a design system is the foundation you come back to. Its goal is to keep everyone aligned on a vision.
+
+Here’s what it covered:
+
+A color palette the whole company agreed on. Thank you, InMoment, for adding a few colors.
+
+[Image: The Wootric color palette: neutrals, Orca, blues, CES teal, promoter green, yellow, warning, red and CXI purple, each with its hex value and where it’s used]
+
+A consistent type scale that worked across the product.
+
+[Image: The type scale in IBM Plex Sans, from Display / Score down to Label / Micro and Nav / Tab, with size, weight and line height for each style]
+
+A component library that outlines variations, where to use them, and expedites future work.
+
+[Image: The Figma component library for the Wootric app, organized into sections: logo, NPS, CSAT and CES, integration logos, icons, navigation, buttons and form controls, filters, tables, cards, status, overlays, web surveys and CXI]
+
+For Wootric there was one component library for the app and another for the survey designs.
+
+[Image: Survey components grouped by channel: desktop web, mobile web, email desktop, email mobile, iOS and Android]
+
+Lastly, QA for consistency. This might not be true of how most design systems are maintained. But for our surveys that would run across a huge variety of channels, without QA we couldn’t be sure of our work.
+
+## Process
+
+This is how our typical process would go in a given sprint and how it would include the design system.
+
+- New design is required.
+
+- Iterate through design ideas using the design system where applicable.
+
+- Get feedback, and break away from existing components or styles if needed.
+
+- Finalize design.
+
+- Discuss with Engineering any component changes or new styles.
+
+- Create story and add links to Figma.
+
+- QA feature before release and make sure it aligns with designs.
+
+- Update design system once everything is finalized and the feature is released.
+
+Since I joined, I ran the sprint planning meetings and created most of the cards in our backlog. For me, it’s all about good communication. The links to designs were always in the card, and I sat with the engineers daily.
+
+Updating the design system was often left until after the feature was released, so any last-minute changes we made in development could be captured.
+
+## Measuring & iterating
+
+### Qualitative
+
+For Wootric, we were the company that made surveys for our customers’ users. So we made sure we were always in touch with our user base and getting a constant pulse of feedback. It was important for us to hear from our customers and act on their feedback.
+
+When customers shared a problem, we made time to discuss it and solved it with design, code, or more conversations with users.
+
+### Quantitative
+
+Our main goals were these:
+
+- Reduce friction for common workflows.
+
+- Catch poor user experiences users don’t report.
+
+- Make engineering more efficient.
+
+- Optimize QA to catch issues and design inconsistencies before release.
+
+FullStory was the main resource for measuring the experience in the app.
+
+## Survey design system: uniform across devices
+
+[Image: The same survey follow-up question on iOS, Android, mobile web, email mobile, desktop web and email desktop]
+
+Examples of how Wootric surveys looked across channels.
+
+The hardest consistency to maintain was across our surveys. Our customers could run surveys across all these channels:
+
+- In-app web
+
+- In-app mobile web
+
+- Email
+
+- iOS (in-app)
+
+- Android (in-app)
+
+- SMS
+
+- WhatsApp
+
+- In-line HTML
+
+The expectation was that no matter where a survey appeared, it would be a cohesive experience.
+
+Each channel has its own limits, from a phone keyboard covering half the screen to email clients that strip out code.
+
+[Image: Considerations: the original mobile web survey design compared with iPhone X and newer, iPhone 6/7/8, iPhone 5, and iPhone 5 with the keyboard open]
+
+The mobile web survey on different iPhones, and with the keyboard open.
+
+I ran production QA myself, so I worked closely with developers. Together we built a testing environment that made QA faster, let us turn survey features on and off with a toggle, and helped us debug customers’ accounts when they reported survey issues.
+
+It’s hard to appreciate how large our QA could be for even a minor change. There were 5 main types of surveys, 10 features to toggle on/off, Mac and Windows, iPhones and Androids of different sizes, and at least 3 main web browsers. And the survey could appear in landscape. Over 1,000 scenarios to test.
+
+[Image: The NPS survey QA matrix in Google Sheets: survey variations down the side, and Mac, Windows and Android browsers across the top, split into small and large mobile screens, with Pass and Fail results]
+
+The QA matrix for NPS surveys. Each survey variation links to its test page.
+
+A design system could only take our survey design so far. QA was the polish.
+
+## Outcomes
+
+Our design system evolved over time, with successes and some issues along the way.
+
+### Positives
+
+- Resource. It was a great resource for developers. Whenever a developer asked a design question, it was the place people pointed to.
+
+- Efficient. When designs had short deadlines, it made getting to final screens much faster.
+
+- Team cohesion. It was easier to talk about design with everyone once we had a standard to follow.
+
+### Issues
+
+- Code vs. design. Quite often the code and the design would get out of sync. Problems like that could snowball. Creating a list of all the small changes is nice but it may never get prioritized. Then it’s an open question: should the design reflect what’s in production, or stay true to the original design?
+
+- Scope. Sometimes components would be scoped down to save time. Or updates that were purely UI would be pushed to later. Keeping track of that in design was difficult.
+
+- Time. For me, there was only so much time in the day to finish tasks and keep things tidy. A clean design system is time-consuming work.
+
+## After Getting Acquired
+
+[Image: Guiding Design Principles: Human, Consistent, Accessible, Performant and Mobile, each with three short guidelines and an illustration]
+
+[Image: Eight InMoment personas on cards, each with a role, whether they are internal or external, a character name and a short description: Program Manager/Owner, InMoment Specialists, Executive Stakeholder, Sales, Field Employee, Field Manager, Data Analyst and Technology Specialist]
+
+[Image: UX Kanban Board: a Jira Kanban board on a laptop, with its five stages listed beside it: Backlog, Ready, In Progress, Review and Done]
+
+New guiding design principles, InMoment personas and UX Kanban board.
+
+After getting acquired, my design system remained, and I maintained it, but a lot changed. My time was now split between Wootric and InMoment. Some shared components were added to Storybook. And user personas became blurred between us.
+
+## Takeaways
+
+With the new age of AI, I think design systems have changed a lot. I plan to reflect on how they’ve changed in another case study. But here’s what I learned that I’ll take forward with me.
+
+- Source of truth. Treat the design system as the source of truth and the design as an open canvas. There needs to be room to experiment without fear of changing your system.
+
+- Inform your decisions with data. Qualitative, quantitative, and, if you can, seeing it with your own eyes.
+
+- Align code and design so an update on one is reflected in the other.
+
+- An AI design system. Utilize AI to keep design principles consistent and expedite design exploration.
+
+I’m looking forward to bringing my design principles and thinking to a new design system.
 
 ---
 SOURCE: resume-pg-forsta
@@ -2055,920 +2274,75 @@ More on GitHub ↗
 SOURCE: resume
 TITLE: Resume (PDF)
 
-DANIEL
- 
-PITROWISKI
- 
-Senior
- 
-Product
- 
-Designer
- 
-San
- 
-Francisco,
- 
-CA
- 
-|
- 
-danpitrowiski.github.io
- 
-|
- 
-danpitrowiski@gmail.com
- 
-|
- 
-+1
- 
-(650)
- 
-400-6436
- 
-Senior
- 
-Product
- 
-Designer
- 
-with
- 
-16+
- 
-years
- 
-experience
- 
-in
- 
-B2B
- 
-SaaS
- 
-and
- 
-leading
- 
-design
- 
-from
- 
-startup
- 
-to
- 
-acquisition.
- 
-Designed
- 
-AI-powered
- 
-CXInsights
- 
-a
- 
-full
- 
-2-years
- 
-before
- 
-ChatGPT.
- 
-WORK
- 
-EXPERIENCE
- 
-PRESS
- 
-GANEY
- 
-(acquired
- 
-InMoment,
- 
-before
- 
-Qualtrics
- 
-acquired
- 
-them)
- 
-Senior
- 
-Product
- 
-Designer
- 
-|
- 
-May
- 
-2025
- 
--
- 
-June
- 
-2026
- 
--
- 
-Senior
- 
-member
- 
-of
- 
-a
- 
-10-person
- 
-team,
- 
-managing
- 
-$5M+
- 
-in
- 
-ARR
- 
-across
- 
-80+
- 
-countries
- 
-serving
- 
-enterprise
- 
-customers
- 
-including
- 
-Foot
- 
-Locker,
- 
-DocuSign,
- 
-Zoom,
- 
-and
- 
-Glassdoor.
- 
--
- 
-Designed
- 
-AI/ML
- 
-survey
- 
-feature
- 
-that
- 
-prompts
- 
-survey
- 
-users
- 
-with
- 
-follow-up
- 
-questions,
- 
-which
- 
-in
- 
-testing
- 
-showed
- 
-it
- 
-would
- 
-increase
- 
-the
- 
-volume
- 
-of
- 
-open-ended
- 
-responses
- 
-by
- 
-10%.
- 
--
- 
-Added
- 
-WCAG
- 
-AA
- 
-compliance
- 
-across
- 
-web,
- 
-email,
- 
-and
- 
-mobile
- 
-iOS
- 
-and
- 
-Android
- 
-integrations,
- 
-passing
- 
-customer
- 
-audits,
- 
-leading
- 
-to
- 
-5
- 
-new
- 
-customer
- 
-accounts
- 
-upon
- 
-passing.
- 
-INMOMENT
- 
-(acquired
- 
-Wootric)
- 
-Senior
- 
-Product
- 
-Designer
- 
-|
- 
-December
- 
-2020
- 
--
- 
-May
- 
-2025
- 
--
- 
-Expanded
- 
-CXInsights
- 
-into
- 
-EU
- 
-and
- 
-AU
- 
-markets
- 
-by
- 
-designing
- 
-survey
- 
-localization
- 
-and
- 
-language
- 
-management
- 
-tools,
- 
-adding
- 
-customers
- 
-like
- 
-Visma,
- 
-Bank
- 
-of
- 
-Queensland,
- 
-and
- 
-Contentful.
- 
--
- 
-Built
- 
-deep
- 
-integrations
- 
-w/
- 
-Salesforce,
- 
-Zendesk,
- 
-Slack,
- 
-MS
- 
-Dynamics
- 
-and
- 
-InMoment,
- 
-adding
- 
-shared
- 
-InMoment/Wootric
- 
-customers
- 
-like
- 
-INFINITI,
- 
-Jack
- 
-in
- 
-the
- 
-Box,
- 
-and
- 
-Foot
- 
-Locker.
- 
--
- 
-Integrated
- 
-the
- 
-Wootric
- 
-Design
- 
-System
- 
-using
- 
-Figma
- 
-and
- 
-Storybook
- 
-into
- 
-InMoment,
- 
-allowing
- 
-Wootric
- 
-and
- 
-InMoment
- 
-products
- 
-to
- 
-work
- 
-together.
- 
+DANIEL PITROWISKI
+Senior Product Designer
+San Francisco, CA | danpitrowiski.github.io | danpitrowiski@gmail.com | 
+
+Senior Product Designer with 16+ years experience in B2B SaaS and leading design from startup to
+acquisition. Designed AI-powered CXInsights a full 2-years before ChatGPT.
+
+WORK EXPERIENCE
+
+PRESS GANEY (acquired InMoment, before Qualtrics acquired them)
+Senior Product Designer | May 2025 - June 2026
+ - Senior member of a 10-person team, managing $5M+ in ARR across 80+ countries serving
+ enterprise customers including Foot Locker, DocuSign, Zoom, and Glassdoor.
+ - Designed AI/ML survey feature that prompts survey users with follow-up questions, which
+ in testing showed it would increase the volume of open-ended responses by 10%.
+ - Added WCAG AA compliance across web, email, and mobile iOS and Android integrations,
+ passing customer audits, leading to 5 new customer accounts upon passing.
+
+INMOMENT (acquired Wootric)
+Senior Product Designer | December 2020 - May 2025
+
+ - Expanded CXInsights into EU and AU markets by designing survey localization and language
+ management tools, adding customers like Visma, Bank of Queensland, and Contentful.
+ - Built deep integrations w/ Salesforce, Zendesk, Slack, MS Dynamics and InMoment, adding
+ shared InMoment/Wootric customers like INFINITI, Jack in the Box, and Foot Locker.
+ - Integrated the Wootric Design System using Figma and Storybook into InMoment, allowing
+ Wootric and InMoment products to work together.
+
 WOOTRIC
- 
-Lead
- 
-Product
- 
-Designer
- 
-|
- 
-November
- 
-2015
- 
--
- 
-December
- 
-2020
- 
--
- 
-Launched
- 
-Wootric
- 
-CXInsights,
- 
-an
- 
-AI-powered
- 
-customer
- 
-experience
- 
-platform
- 
-(2020,
- 
-2-years
- 
-before
- 
-ChatGPT).
- 
-Leading
- 
-to
- 
-the
- 
-first
- 
-$100,000
- 
-contract
- 
-and
- 
-major
- 
-expansion
- 
-into
- 
-Enterprise.
- 
--
- 
-Headed
- 
-design
- 
-for
- 
-Wootric's
- 
-B2B
- 
-SaaS
- 
-app
- 
-from
- 
-$0
- 
-to
- 
-$3M+
- 
-in
- 
-ARR
- 
-before
- 
-its
- 
-acquisition.
- 
--
- 
-Gave
- 
-all-hands
- 
-Data
- 
-Analysis
- 
-presentations
- 
-showing
- 
-user
- 
-pain
- 
-points
- 
-that
- 
-kicked-off
- 
-our
- 
-design
- 
-of
- 
-CXI.
- 
-VACATIA
- 
-Product
- 
-Manager
- 
-and
- 
-UX
- 
-Designer
- 
-|
- 
-August
- 
-2013
- 
--
- 
-June
- 
-2014
- 
--
- 
-Created
- 
-Zendesk
- 
-automations
- 
-for
- 
-the
- 
-Customer
- 
-Service
- 
-team
- 
-to
- 
-close
- 
-tickets
- 
-20%
- 
-faster.
- 
--
- 
-Raised
- 
-customer
- 
-satisfaction
- 
-(CSAT)
- 
-from
- 
-the
- 
-low
- 
-3’s
- 
-to
- 
-3.9.
- 
+Lead Product Designer | November 2015 - December 2020
+
+ - Launched Wootric CXInsights, an AI-powered customer experience platform (2020,
+ 2-years before ChatGPT). Leading to the first $100,000 contract and major expansion into
+ Enterprise.
+ - Headed design for Wootric's B2B SaaS app from $0 to $3M+ in ARR before its acquisition.
+ - Gave all-hands Data Analysis presentations showing user pain points that kicked-off our
+ design of CXI.
+VACATIA
+Product Manager and UX Designer | August 2013 - June 2014
+ - Created Zendesk automations for the Customer Service team to close tickets 20% faster.
+ - Raised customer satisfaction (CSAT) from the low 3’s to 3.9.
+
 ENTHUSE
- 
-Lead
- 
-UI/UX
- 
-and
- 
-Product
- 
-Manager
- 
-|
- 
-December
- 
-2010
- 
--
- 
-July
- 
-2013
- 
-Consumer
- 
-iOS
- 
-and
- 
-Android
- 
-app
- 
-connecting
- 
-sports
- 
-fans
- 
-to
- 
-teams
- 
-and
- 
-brands.
- 
--
- 
-Owned
- 
-Product
- 
-and
- 
-Design
- 
-while
- 
-supporting
- 
-$1.3M
- 
-seed
- 
-fundraising.
- 
--
- 
-Led
- 
-0-to-1
- 
-development
- 
-of
- 
-a
- 
-B2C
- 
-iOS/Android
- 
-app
- 
-connecting
- 
-sports
- 
-fans
- 
-with
- 
-teams
- 
-and
- 
-brands
- 
-that
- 
-launched
- 
-nationwide
- 
-in
- 
-schools
- 
-like
- 
-University
- 
-of
- 
-Miami,
- 
-Purdue,
- 
-and
- 
-CSU
- 
-Monterey
- 
-Bay.
- 
+Lead UI/UX and Product Manager | December 2010 - July 2013
+Consumer iOS and Android app connecting sports fans to teams and brands.
+ - Owned Product and Design while supporting $1.3M seed fundraising.
+ - Led 0-to-1 development of a B2C iOS/Android app connecting sports fans with teams and
+ brands that launched nationwide in schools like University of Miami, Purdue, and CSU
+ Monterey Bay.
+
 EDUCATION
- 
-GENERAL
- 
-ASSEMBLY
- 
-Bootcamp,
- 
-Front-End
- 
-Programming
- 
-|
- 
-January
- 
-2018
- 
--
- 
-June
- 
-2018
- 
-NORTHEASTERN
- 
-UNIVERSITY
- 
-Bachelor's,
- 
-Engineering
- 
-|
- 
-September
- 
-2004
- 
--
- 
-May
- 
-2008
- 
+
+GENERAL ASSEMBLY
+Bootcamp, Front-End Programming | January 2018 - June 2018
+
+NORTHEASTERN UNIVERSITY
+Bachelor's, Engineering | September 2004 - May 2008
+
 PROJECTS
- 
-AI
- 
-AGENT
- 
-for
- 
-TRADE
- 
-EVALUATIONS
- 
-Creator
- 
-|
- 
-Sports
- 
-Simulation
- 
-League
- 
-|
- 
-Project
- 
-Link
- 
-Built
- 
-end-to-end
- 
-evaluation
- 
-logic
- 
-and
- 
-decision
- 
-criteria
- 
-with
- 
-Claude
- 
-and
- 
-Gemini
- 
-for
- 
-assessing
- 
-trade
- 
-proposals
- 
-in
- 
-a
- 
-competitive
- 
-sports
- 
-simulation
- 
-league.
- 
+
+AI AGENT for TRADE EVALUATIONS
+Creator | Sports Simulation League | Project Link
+Built end-to-end evaluation logic and decision criteria with Claude and Gemini for assessing trade
+proposals in a competitive sports simulation league.
+
 STACK
- 
-   Claude   
- 
-   Cursor   
- 
-   Rapid
- 
-Prototyping   
- 
-   Github   
- 
-   AI Design   
- 
-   Figma    
- 
-   Product Strategy   
- 
-   Roadmap Development   
- 
-   Cross-functional Team Leadership   
- 
-   Visual
- 
-Design   
- 
-   Web   
- 
-   Android   
- 
-   iOS   
- 
-   Presentations
+
+ Claude Cursor Rapid Prototyping Github AI Design Figma Product Strategy
+
+ Roadmap Development Cross-functional Team Leadership Visual Design Web Android
+
+ iOS Presentations
