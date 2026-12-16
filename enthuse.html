@@ -44,9 +44,14 @@
 .findings li:last-child { border-bottom: 1px solid var(--v3-rule); }
 .findings .lbl { display: block; margin-bottom: 4px; font: 500 12px/1.4 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--v3-soft); }
 .findings p { font-size: 16px; line-height: 1.55; }
-@media (max-width: 900px) { .phones, .gallery.tall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .phones, .gallery.tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last tile spans the row instead of sitting alone. */
+  .gallery.tall > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @media (max-width: 640px) {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .findings li { grid-template-columns: 1fr; gap: 8px; }
 }
 </style>
@@ -63,6 +68,7 @@
   <p class="crumb"><a href="index.html">← Home</a><span class="sep">/</span><a class="here" href="index.html#case-studies">Case Studies</a></p>
   <nav aria-label="Elsewhere">
     <a href="https://www.linkedin.com/in/danpitrowiski/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:danpitrowiski@gmail.com">Email</a>
     <a href="Daniel%20Pitrowiski%20-%20Senior%20Product%20Designer.pdf" target="_blank" rel="noopener">Resume</a>
     <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg></button>
   </nav>
@@ -89,7 +95,7 @@
     </video>
   </figure>
 
-  <h1>Enthuse: 10,000 sign-ups in one launch week</h1>
+  <h1>Enthuse: 10,000 sign‑ups in one launch week</h1>
 
   <dl class="facts">
     <div><dt>Company</dt><dd>Enthuse</dd></div>
@@ -100,6 +106,14 @@
     <div><dt>Funding</dt><dd>$1.3M raised, Dec 2012</dd></div>
   </dl>
 
+  <div class="stats key-results">
+    <div><p class="stat-num">12,500</p><p class="stat-cap">University of Miami fans on the app</p></div>
+    <div><p class="stat-num">27,000</p><p class="stat-cap">game check-ins</p></div>
+    <div><p class="stat-num">40,000</p><p class="stat-cap">RSVPs to games</p></div>
+    <div><p class="stat-num">2 min</p><p class="stat-cap">for the ACC Championship gear reward to sell out</p></div>
+  </div>
+
+  <hr class="divider">
   <section class="block" id="overview" aria-labelledby="h-overview">
     <p class="kicker">Context</p>
     <h2 id="h-overview">Overview</h2>
@@ -113,19 +127,13 @@
     <p class="kicker">Results</p>
     <h2 id="h-impact">Impact</h2>
     <ul class="items">
-      <li><strong>Mobile-First Design:</strong> It was important to meet the fans where they were in the stadium.</li>
+      <li><strong>Mobile-first design:</strong> It was important to meet the fans where they were in the stadium.</li>
       <li><strong>Localized:</strong> A fan needed to be able to open the app up anywhere in the country and find their local team to engage with.</li>
-      <li><strong>Engagement Metrics:</strong> For our University partners they had almost no way to measure engagement prior to Enthuse. So it was important to measure and show them how quickly Enthuse could scale among their fans.</li>
-      <li><strong>Scalable Designs:</strong> The Challenges, Rewards, Content Moderation, and Reporting needed to be turn-key for each new partner.</li>
-      <li><strong>Partnership Focused:</strong> We worked closely with partners to add users, but also give fans actual awesome rewards that would keep them coming back.</li>
+      <li><strong>Engagement metrics:</strong> For our University partners they had almost no way to measure engagement prior to Enthuse. So it was important to measure and show them how quickly Enthuse could scale among their fans.</li>
+      <li><strong>Scalable designs:</strong> The Challenges, Rewards, Content Moderation, and Reporting needed to be turn-key for each new partner.</li>
+      <li><strong>Partnership focused:</strong> We worked closely with partners to add users, but also give fans actual awesome rewards that would keep them coming back.</li>
     </ul>
 
-    <div class="stats">
-      <div><p class="stat-num">12,500</p><p class="stat-cap">University of Miami fans on the app</p></div>
-      <div><p class="stat-num">27,000</p><p class="stat-cap">game check-ins</p></div>
-      <div><p class="stat-num">40,000</p><p class="stat-cap">RSVPs to games</p></div>
-      <div><p class="stat-num">2 min</p><p class="stat-cap">for the ACC Championship gear reward to sell out</p></div>
-    </div>
     <p>University of Miami was Enthuse's first partner. In their first quarter, UMiami engagement was 2,325 completed challenges and 507 photo challenges. With how we designed Enthuse, the UMiami example was one we could replicate and scale to other orgs. Allowing Enthuse to partner with Atlantic Sun Conference, America East conference, Purdue University, and CSU Monterey Bay, the first Division II school on Enthuse, soon after.</p>
     <figure class="chart">
 <svg viewBox="0 0 680 236" role="img" aria-labelledby="regTitle regDesc">
@@ -182,39 +190,39 @@
     <div class="gallery">
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/video-board-1.jpg" alt="Video board graphic: Watch games. Earn points. Get stuff." data-zoom><figcaption>Video board: "Watch games. Earn points. Get stuff."</figcaption>
+  <img loading="lazy" src="images/enthuse/video-board-1.jpg" alt="Video board graphic: Watch games. Earn points. Get stuff." data-zoom width="1024" height="768"><figcaption>Video board: "Watch games. Earn points. Get stuff."</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/video-board-2.jpg" alt="Video board graphic: Download Enthuse. Win sweet rewards." data-zoom><figcaption>Video board, for the A-Sun Baseball Championship.</figcaption>
+  <img loading="lazy" src="images/enthuse/video-board-2.jpg" alt="Video board graphic: Download Enthuse. Win sweet rewards." data-zoom width="1024" height="768"><figcaption>Video board, for the A-Sun Baseball Championship.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/espn3-broadcast.jpg" alt="Enthuse graphic on an ESPN3 broadcast inviting fans to download the app" data-zoom><figcaption>On an ESPN3 broadcast.</figcaption>
+  <img loading="lazy" src="images/enthuse/espn3-broadcast.jpg" alt="Enthuse graphic on an ESPN3 broadcast inviting fans to download the app" data-zoom width="677" height="383"><figcaption>On an ESPN3 broadcast.</figcaption>
       </div>
     </figure>
     </div>
     <div class="gallery tall">
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/flier-asun-first-pitch.jpg" alt="Atlantic Sun First Pitch Challenge flier" data-zoom><figcaption>The First Pitch Challenge flier.</figcaption>
+  <img loading="lazy" src="images/enthuse/flier-asun-first-pitch.jpg" alt="Atlantic Sun First Pitch Challenge flier" data-zoom width="1224" height="1584"><figcaption>The First Pitch Challenge flier.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/stadium-signage-1.jpg" alt="America East Enthuse sign standing on the concourse" data-zoom><figcaption>In-arena signage.</figcaption>
+  <img loading="lazy" src="images/enthuse/stadium-signage-1.jpg" alt="America East Enthuse sign standing on the concourse" data-zoom width="765" height="1024"><figcaption>In-arena signage.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/promo-card-espys.jpg" alt="Promo card: Win a trip to the ESPYs with the free Enthuse app" data-zoom><figcaption>The ESPYs trip promo card.</figcaption>
+  <img loading="lazy" src="images/enthuse/promo-card-espys.jpg" alt="Promo card: Win a trip to the ESPYs with the free Enthuse app" data-zoom width="410" height="1024"><figcaption>The ESPYs trip promo card.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/app-reward-espys.jpg" alt="ESPY Awards reward screen in the app, 100,000 points" data-zoom><figcaption>The same reward, in the app.</figcaption>
+  <img loading="lazy" src="images/enthuse/app-reward-espys.jpg" alt="ESPY Awards reward screen in the app, 100,000 points" data-zoom width="640" height="1250"><figcaption>The same reward, in the app.</figcaption>
       </div>
     </figure>
     </div>
@@ -223,17 +231,17 @@
     <div class="gallery">
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/first-pitch-2.jpg" alt="A fan throwing out the ceremonial first pitch" style="object-position: center 8%;" data-zoom><figcaption>A First Pitch winner on the mound.</figcaption>
+  <img loading="lazy" src="images/enthuse/first-pitch-2.jpg" alt="A fan throwing out the ceremonial first pitch" style="object-position: center 8%;" data-zoom width="428" height="640"><figcaption>A First Pitch winner on the mound.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/first-pitch-3.jpg" alt="Championship staff and the First Pitch winner holding an Enthuse banner on the field" data-zoom><figcaption>On the field with the Enthuse banner.</figcaption>
+  <img loading="lazy" src="images/enthuse/first-pitch-3.jpg" alt="Championship staff and the First Pitch winner holding an Enthuse banner on the field" data-zoom width="640" height="428"><figcaption>On the field with the Enthuse banner.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/purdue-email.jpg" alt="Email announcement: Purdue partners with Enthuse for fan loyalty" data-zoom><figcaption>Announcing the Purdue partnership.</figcaption>
+  <img loading="lazy" src="images/enthuse/purdue-email.jpg" alt="Email announcement: Purdue partners with Enthuse for fan loyalty" data-zoom width="1242" height="914"><figcaption>Announcing the Purdue partnership.</figcaption>
       </div>
     </figure>
     </div>
@@ -256,17 +264,17 @@
     <div class="gallery">
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/stadium-signage-2.jpg" alt="Enthuse sign and a staff member at a stadium concourse table" data-zoom><figcaption>The concourse table.</figcaption>
+  <img loading="lazy" src="images/enthuse/stadium-signage-2.jpg" alt="Enthuse sign and a staff member at a stadium concourse table" data-zoom width="600" height="600"><figcaption>The concourse table.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/popchips-box.jpg" alt="Open box of Popchips bags" data-zoom><figcaption>Sponsor rewards ready to hand out.</figcaption>
+  <img loading="lazy" src="images/enthuse/popchips-box.jpg" alt="Open box of Popchips bags" data-zoom width="600" height="800"><figcaption>Sponsor rewards ready to hand out.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/umiami-photo-contest.jpg" alt="Hurricanes photo contest graphic: the top 4 photos earn 1,000 points" data-zoom><figcaption>The contest that ran alongside.</figcaption>
+  <img loading="lazy" src="images/enthuse/umiami-photo-contest.jpg" alt="Hurricanes photo contest graphic: the top 4 photos earn 1,000 points" data-zoom width="600" height="874"><figcaption>The contest that ran alongside.</figcaption>
       </div>
     </figure>
     </div>
@@ -283,22 +291,22 @@
     <div class="phones">
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/app-feed.jpg" alt="My Teams feed with an upcoming game, a Plan to Watch button, and nearby games" data-zoom><figcaption>The Feed tab.</figcaption>
+  <img loading="lazy" src="images/enthuse/app-feed.jpg" alt="My Teams feed with an upcoming game, a Plan to Watch button, and nearby games" data-zoom width="533" height="800"><figcaption>The Feed tab.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/app-team-page.jpg" alt="Team page showing an upcoming game and a Follow button" data-zoom><figcaption>A team page.</figcaption>
+  <img loading="lazy" src="images/enthuse/app-team-page.jpg" alt="Team page showing an upcoming game and a Follow button" data-zoom width="533" height="800"><figcaption>A team page.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/explore-feed.jpg" alt="Explore feed with live games, fans checked in, and check-in buttons" data-zoom><figcaption>Live games and check-ins.</figcaption>
+  <img loading="lazy" src="images/enthuse/explore-feed.jpg" alt="Explore feed with live games, fans checked in, and check-in buttons" data-zoom width="640" height="960"><figcaption>Live games and check-ins.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/rewards-favorite.jpg" alt="Rewards screen with a favorite reward, Popchips, and Redeem and Edit buttons" data-zoom><figcaption>Rewards, with a favorite.</figcaption>
+  <img loading="lazy" src="images/enthuse/rewards-favorite.jpg" alt="Rewards screen with a favorite reward, Popchips, and Redeem and Edit buttons" data-zoom width="640" height="960"><figcaption>Rewards, with a favorite.</figcaption>
       </div>
     </figure>
     </div>
@@ -336,7 +344,7 @@
     <p>Photo challenges were one of the most popular features, and some of the most abused. Some fans uploaded random or inappropriate photos just to collect points. We had no tools to review photos or deal with repeat offenders, so the team was sending warning emails by hand.</p>
     <figure class="fig-narrow">
       <div class="shot-frame">
-        <img loading="lazy" src="images/enthuse/moderation-prototype.jpg" alt="An internal page showing recent fan photo uploads in a Pinterest-style grid, with faces blurred and three flagged photos hidden" data-zoom>
+        <img loading="lazy" src="images/enthuse/moderation-prototype.jpg" alt="An internal page showing recent fan photo uploads in a Pinterest-style grid, with faces blurred and three flagged photos hidden" data-zoom width="1029" height="669">
         <figcaption>The first internal prototype: every recent upload in one scrolling wall. Faces blurred; flagged examples obscured for this case study.</figcaption>
       </div>
     </figure>
@@ -349,17 +357,17 @@
     <div class="gallery">
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/umiami-photo-winners.jpg" alt="Week 1 photo contest winners graphic for the University of Miami with four fan photos" data-zoom><figcaption>Miami's weekly winners: 1,000 points and a Canes t-shirt.</figcaption>
+  <img loading="lazy" src="images/enthuse/umiami-photo-winners.jpg" alt="Week 1 photo contest winners graphic for the University of Miami with four fan photos" data-zoom width="600" height="600"><figcaption>Miami's weekly winners: 1,000 points and a Canes t-shirt.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/photo-winner-lacrosse.jpg" alt="Atlantic Sun photo contest winner graphic: fan earns 1,500 points" data-zoom><figcaption>An Atlantic Sun contest winner.</figcaption>
+  <img loading="lazy" src="images/enthuse/photo-winner-lacrosse.jpg" alt="Atlantic Sun photo contest winner graphic: fan earns 1,500 points" data-zoom width="900" height="900"><figcaption>An Atlantic Sun contest winner.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/march-madness-leaderboard.jpg" alt="Enthuse March Madness leaderboard showing the top ten fans" data-zoom><figcaption>The March Madness leaderboard.</figcaption>
+  <img loading="lazy" src="images/enthuse/march-madness-leaderboard.jpg" alt="Enthuse March Madness leaderboard showing the top ten fans" data-zoom width="1600" height="1600"><figcaption>The March Madness leaderboard.</figcaption>
       </div>
     </figure>
     </div>
@@ -388,13 +396,13 @@
       </figure>
       <figure>
         <div class="shot-frame">
-          <img loading="lazy" src="images/enthuse/settings-select.jpg" alt="Settings screen with Redeem codes, About, Sounds, and notification toggles" data-zoom>
+          <img loading="lazy" src="images/enthuse/settings-select.jpg" alt="Settings screen with Redeem codes, About, Sounds, and notification toggles" data-zoom width="640" height="960">
           <figcaption>Settings, with the new Sounds option.</figcaption>
         </div>
       </figure>
       <figure>
         <div class="shot-frame">
-          <img loading="lazy" src="images/enthuse/settings-sounds.jpg" alt="Sounds settings screen with a Point Awards toggle switched on" data-zoom>
+          <img loading="lazy" src="images/enthuse/settings-sounds.jpg" alt="Sounds settings screen with a Point Awards toggle switched on" data-zoom width="640" height="960">
           <figcaption>Fans could turn the crowd off.</figcaption>
         </div>
       </figure>
@@ -420,29 +428,29 @@
     <div class="phones">
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/get-app-1.jpg" alt="Small blue banner reading Enthuse App, free on iPhone and Android" data-zoom><figcaption>At rest.</figcaption>
+  <img loading="lazy" src="images/enthuse/get-app-1.jpg" alt="Small blue banner reading Enthuse App, free on iPhone and Android" data-zoom width="207" height="145"><figcaption>At rest.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/get-app-2.jpg" alt="The banner extended with iPhone and Android buttons" data-zoom><figcaption>On hover, the banner drops.</figcaption>
+  <img loading="lazy" src="images/enthuse/get-app-2.jpg" alt="The banner extended with iPhone and Android buttons" data-zoom width="207" height="200"><figcaption>On hover, the banner drops.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/get-app-3.jpg" alt="The extended banner with the Android button highlighted" data-zoom><figcaption>Buttons highlight on hover.</figcaption>
+  <img loading="lazy" src="images/enthuse/get-app-3.jpg" alt="The extended banner with the Android button highlighted" data-zoom width="207" height="200"><figcaption>Buttons highlight on hover.</figcaption>
       </div>
     </figure>
     </div>
     <div class="figs-2">
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/cta-banner-normal.jpg" alt="Enthuse homepage for teams: A simple way to reward your fans, with the download banner in the corner" data-zoom><figcaption>The homepage for teams, with the banner at rest.</figcaption>
+  <img loading="lazy" src="images/enthuse/cta-banner-normal.jpg" alt="Enthuse homepage for teams: A simple way to reward your fans, with the download banner in the corner" data-zoom width="1400" height="1000"><figcaption>The homepage for teams, with the banner at rest.</figcaption>
       </div>
     </figure>
       <figure>
       <div class="shot-frame">
-  <img loading="lazy" src="images/enthuse/cta-banner-hover.jpg" alt="The same homepage with the banner extended to show download buttons" data-zoom><figcaption>The same page on hover.</figcaption>
+  <img loading="lazy" src="images/enthuse/cta-banner-hover.jpg" alt="The same homepage with the banner extended to show download buttons" data-zoom width="1400" height="1000"><figcaption>The same page on hover.</figcaption>
       </div>
     </figure>
     </div>

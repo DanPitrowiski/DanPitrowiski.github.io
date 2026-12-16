@@ -22,6 +22,7 @@ PAGES = [
     ('enthuse', 'enthuse.html', 'Case study: Enthuse'),
     ('article-great-designer-portfolio', 'article-great-designer-portfolio.html', 'Article: What Makes a Great Designer Portfolio?'),
     ('knight', 'knight.html', 'Side project: Knight of the Living Dead'),
+    ('ai-active-listening', 'ai-active-listening.html', 'Case study: Designing AI Active Listening for Wootric surveys'),
 ]
 
 BLOCK = {'p', 'li', 'h1', 'h2', 'h3', 'h4', 'dt', 'dd', 'figcaption', 'blockquote', 'tr', 'caption', 'cite', 'div', 'section'}

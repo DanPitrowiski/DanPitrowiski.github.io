@@ -8,7 +8,7 @@ const ALLOWED_ORIGINS = [
   'http://127.0.0.1:8000',
 ];
 const SOURCE_IDS = ['index', 'cxi-ai-feedback', 'ai-auto-tagging', 'wootric-design-system', 'resume-pg-forsta', 'enthuse',
-  'article-great-designer-portfolio', 'knight', 'resume', 'email'];
+  'article-great-designer-portfolio', 'knight', 'ai-active-listening', 'resume', 'email'];
 const MAX_TURNS = 10;          // messages of history sent to the model
 const MAX_CHARS = 600;         // per visitor message
 

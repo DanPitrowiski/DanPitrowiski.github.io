@@ -1,3 +1,11 @@
 .DS_Store
 # Cloudflare wrangler cache
 .wrangler/
+
+# Local tooling (not part of the site)
+node_modules/
+package.json
+package-lock.json
+.claude/
+.impeccable/
+PRODUCT.md

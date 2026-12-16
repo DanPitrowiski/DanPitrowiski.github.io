@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Case study: designing AI Active Listening, AI follow-up questions for Wootric surveys.">
+<meta property="og:title" content="Designing AI Active Listening for Wootric Surveys">
+<meta property="og:description" content="Case study by Daniel Pitrowiski, Senior Product Designer at Qualtrics / Press Ganey / InMoment.">
+<meta property="og:image" content="https://danpitrowiski.github.io/images/active-listening/hero.jpg">
+<meta property="og:type" content="article">
+<title>Designing AI Active Listening · Daniel Pitrowiski</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon-16x16.png">
+<link rel="apple-touch-icon" href="images/favicons/apple-icon-180x180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/style-v3.css">
+<link rel="stylesheet" href="css/danai.css">
+<style>
+.cs--framed .fig-phone .shot-frame > img { max-width: 300px; margin-inline: auto; }
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpkdei2ymc");
+</script>
+</head>
+<body>
+<header class="masthead masthead--case">
+  <p class="crumb"><a href="index.html">← Home</a><span class="sep">/</span><a class="here" href="index.html#case-studies">Case Studies</a></p>
+  <nav aria-label="Elsewhere">
+    <a href="https://www.linkedin.com/in/danpitrowiski/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:danpitrowiski@gmail.com">Email</a>
+    <a href="Daniel%20Pitrowiski%20-%20Senior%20Product%20Designer.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg></button>
+  </nav>
+</header>
+
+<nav class="rail" aria-label="Contents">
+  <ol>
+    <li><a href="#what-is-al">Active Listening</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#objectives">Objectives</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#survey-differences">Survey differences</a></li>
+    <li><a href="#challenges">Challenges</a></li>
+    <li><a href="#considerations">Considerations</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#takeaways">Takeaways</a></li>
+  </ol>
+</nav>
+
+<main class="cs cs--framed">
+  <figure class="lead-media">
+    <video autoplay muted loop playsinline preload="metadata" poster="images/active-listening/hero.jpg" aria-label="Animation: an iOS survey asks what should improve. The respondent types “The burger was cold when it arrived.” Active Listening answers in a bubble inside the text box: “Sorry it arrived cold. Can you tell me more about what held it up?” The respondent adds that the driver waited 20 minutes, and the progress bar along the bottom of the text box fills.">
+      <source src="images/active-listening/hero.mp4" type="video/mp4">
+    </video>
+  </figure>
+
+  <h1>Designing AI Active Listening for Wootric Surveys</h1>
+
+  <dl class="facts">
+    <div><dt>Company</dt><dd>Qualtrics / Press Ganey / InMoment</dd></div>
+    <div><dt>My role</dt><dd>Senior Product Designer</dd></div>
+    <div><dt>Status</dt><dd>Designed and tested</dd></div>
+  </dl>
+
+  <hr class="divider">
+  <section class="block" id="what-is-al" aria-labelledby="h-what">
+    <p class="kicker">Context</p>
+    <h2 id="h-what">Active Listening (AL)</h2>
+    <p>InMoment Active Listening is an AI feature I helped design for InMoment surveys. These are its key components:</p>
+    <ol class="items items--numbered">
+      <li>AI Model that generates follow-up questions.
+        <ul class="items items--bullets"><li>Custom models set in the backend.</li></ul>
+      </li>
+      <li>Detail Strength word counter to set these rules:
+        <ul class="items items--bullets"><li># of words to start AL prompt.</li><li># of words to stop AL prompt.</li></ul>
+      </li>
+      <li>Design to show both in the survey.</li>
+    </ol>
+    <figure class="fig-narrow">
+      <div class="shot-frame">
+        <img src="images/active-listening/what-is-al.png" alt="InMoment survey cards with Active Listening: a follow-up bubble asking “What was excellent?” beside a comment, and a Detail Strength meter that fills as the respondent writes" loading="lazy" data-zoom width="1078" height="1080">
+      </div>
+    </figure>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="problem" aria-labelledby="h-problem">
+    <p class="kicker">The problem</p>
+    <h2 id="h-problem">Problem</h2>
+    <ol class="rows">
+      <li class="objective"><span class="n">01</span><div><p>Active Listening was designed and built to use the InMoment app and work on InMoment surveys. To make it work on our Wootric platform, it would need to be rethought and redesigned.</p></div></li>
+      <li class="objective"><span class="n">02</span><div><p>Customers of both Wootric and InMoment requested the feature. Sales labeled it as a blocker to upsells.</p></div></li>
+    </ol>
+    <figure class="fig-narrow">
+      <div class="shot-frame">
+        <img src="images/active-listening/problem-survey.png" alt="An InMoment long-form survey for a retail brand, with comment, voice, video and picture options and a Detail Strength meter asking for more detail" loading="lazy" data-zoom width="906" height="906">
+      </div>
+    </figure>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="objectives" aria-labelledby="h-obj">
+    <p class="kicker">Goals</p>
+    <h2 id="h-obj">Objectives</h2>
+    <ol class="rows">
+      <li class="objective"><span class="n">01</span><div><h3>Cohesive design across all channels: web, mobile web, email, iOS, and Android.</h3></div></li>
+      <li class="objective"><span class="n">02</span><div><h3>Work with engineering teams to determine what Active Listening AI model would work and how best to use it.</h3></div></li>
+      <li class="objective"><span class="n">03</span><div><h3>Add reporting that gives customers actionable insights.</h3></div></li>
+    </ol>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="approach" aria-labelledby="h-approach">
+    <p class="kicker">Process</p>
+    <h2 id="h-approach">Approach</h2>
+    <h3>Discovery</h3>
+    <ul class="items items--bullets">
+      <li>Learn everything about Active Listening by talking with engineering.</li>
+      <li>Learn how customers use it now and see live examples.</li>
+      <li>Bring it to the Wootric engineering team to discuss.</li>
+    </ul>
+    <h3>Buy-in</h3>
+    <ul class="items items--bullets">
+      <li>Run the full project by the executive leadership team.</li>
+    </ul>
+    <h3>Design &amp; Planning</h3>
+    <ul class="items items--bullets">
+      <li>Iterate through design ideas until one works. Get feedback.</li>
+      <li>Write the spec and discuss it again with engineering.</li>
+    </ul>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="survey-differences" aria-labelledby="h-diff">
+    <p class="kicker">Research</p>
+    <h2 id="h-diff">Survey Differences</h2>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/active-listening/survey-differences.jpg" alt="Side by side: an InMoment survey on a tablet, labeled browser based web survey and long-form, and a Wootric survey on a phone, labeled in-app web, native iOS and Android, and short-form" loading="lazy" data-zoom width="1850" height="790">
+        <figcaption>InMoment: browser based web survey, long-form. Wootric: in-app web, native iOS and Android, short-form.</figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="challenges" aria-labelledby="h-chal">
+    <p class="kicker">Challenges</p>
+    <h2 id="h-chal">Constraints to the Active Listening design</h2>
+    <ul class="items">
+      <li><strong>Speed.</strong> Custom models took 6-12s to respond, while Wootric users spent 5.6s on average finishing a survey.</li>
+      <li><strong>Space.</strong> InMoment surveys loaded an entire web page. Wootric surveys appeared natively inside other apps, so the UI would need to be condensed.</li>
+    </ul>
+    <figure class="fig-narrow">
+      <div class="shot-frame">
+        <img src="images/active-listening/challenges-survey.jpg" alt="A full-page InMoment NPS survey for Titan Retail, with a large comment box, a Detail Strength meter and a photo upload" loading="lazy" data-zoom width="1002" height="822">
+        <figcaption>An example InMoment survey with Active Listening.</figcaption>
+      </div>
+    </figure>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/active-listening/considerations.jpg" alt="The mobile web survey follow-up question on five screens: the original design, iPhone X and newer in a browser, iPhone 6/7/8, iPhone 5, and iPhone 5 with the keyboard open" loading="lazy" data-zoom width="1865" height="870">
+        <figcaption>Original Design - Mobile Web, iPhone X and newer (browser), iPhone 6/7/8, iPhone 5, and iPhone 5 with keyboard.</figcaption>
+      </div>
+    </figure>
+    <ul class="items">
+      <li><strong>OAuth.</strong> Wootric and InMoment were different apps. Customers would need both apps for custom models.</li>
+    </ul>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="considerations" aria-labelledby="h-cons">
+    <p class="kicker">Exploration</p>
+    <h2 id="h-cons">What other designs did we consider?</h2>
+    <p><strong>Fully AI survey.</strong> The initial designs were unconstrained. We considered an AI survey where the AI would prompt users with questions based on context clues. People thought this was “cool,” but it had issues:</p>
+    <ol class="items items--numbered">
+      <li><strong>Tracking.</strong> If the questions vary every time, how do you track questions and measure feedback?</li>
+      <li><strong>Privacy.</strong> Would this feature work for hospitals and banks without exposing data?</li>
+      <li><strong>Cost.</strong> Surveys were very cheap to run. By our estimates, AI would raise our costs 10x.</li>
+    </ol>
+    <figure>
+      <div class="shot-frame">
+        <div class="grid-3">
+          <img src="images/active-listening/ex2-before-typing.png" alt="Exploration 2 before typing: the empty comment box with a gray progress bar along its bottom edge" loading="lazy" data-zoom width="375" height="812">
+          <img src="images/active-listening/ex2-ai-thinking.png" alt="Exploration 2 while the AI thinks: the comment “The burger was cold when it arrived.” with a typing indicator in a bubble below the text box" loading="lazy" data-zoom width="375" height="812">
+          <img src="images/active-listening/ex2-ai-question.png" alt="Exploration 2 with the AI question: a bubble below the text box asks “Sorry it arrived cold. Can you tell me more about what held it up?”" loading="lazy" data-zoom width="375" height="812">
+        </div>
+        <figcaption>A simple exploration of moving the AI chat bubble.</figcaption>
+      </div>
+    </figure>
+    <p><strong>Mobile-first surveys.</strong> I've highlighted mobile in some of our explorations because we wanted to make sure the design worked there, since it had the most constraints. In some designs we tried showing the AI chat bubble underneath the text box. The problem was keyboard focus. If the user was locked into the text box to type, they might never see the AI chat bubble.</p>
+    <figure>
+      <div class="shot-frame">
+        <div class="grid-3">
+          <img src="images/active-listening/ex3-vertical-bar.png" alt="Exploration 3: a vertical progress bar beside the text box after 9 words, with the AI question below" loading="lazy" data-zoom width="375" height="812">
+          <img src="images/active-listening/ex4-red-start.png" alt="Exploration 4: a red progress bar at the start, after 2 words" loading="lazy" data-zoom width="375" height="812">
+          <img src="images/active-listening/ex5-first-question-answered.png" alt="Exploration 5: the AI question and progress bar inside the text box after the respondent answers the first question" loading="lazy" data-zoom width="375" height="812">
+        </div>
+        <figcaption>Other variations of simple components.</figcaption>
+      </div>
+    </figure>
+    <ul class="items">
+      <li><strong>Clean text box.</strong> This made the text box really small on certain devices.</li>
+      <li><strong>Red status bar.</strong> The negative color made users feel like they did something wrong.</li>
+      <li><strong>Status line.</strong> It used slightly more space and didn't look as nice.</li>
+    </ul>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="outcomes" aria-labelledby="h-out">
+    <p class="kicker">Design Decisions</p>
+    <h2 id="h-out">Here are some of the solutions we found</h2>
+    <h3>Wootric Model</h3>
+    <ul class="items">
+      <li><strong>One generic out-of-the-box model</strong> for all customers. In testing, response time averaged about 3s. It was the fastest model available, and its responses were still good.</li>
+      <li><strong>Custom default reply</strong> was added to keep some level of customization. In testing, most AL responses were generic unless the first 4-5 words were specific.</li>
+      <li><strong>Backend planning.</strong> Custom models would be designed to work on Wootric’s backend in case we ever needed to update.</li>
+    </ul>
+    <figure class="fig-phone fig-plain">
+      <div class="shot-frame">
+        <img src="images/active-listening/wootric-model.png" alt="An Android survey for Grand Mission Donuts asking what should improve, with Quality selected, a comment starting “When I came in” and the default reply “Please let us know more about your experience.”" loading="lazy" data-zoom width="461" height="884">
+      </div>
+    </figure>
+    <h3>Mobile</h3>
+    <p>The conversation bubble sat inside the user’s response to maximize attention and limit vertical space. The bottom of the text box worked as the progress bar.</p>
+    <figure class="fig-plain">
+      <div class="shot-frame">
+        <img src="images/active-listening/mobile.png" alt="Active Listening on iOS, Android and mobile web: each survey shows the respondent’s comment with an AI follow-up question in a bubble, and a progress bar along the text box" loading="lazy" data-zoom width="1172" height="812">
+        <figcaption>iOS, Android, and Mobile Web</figcaption>
+      </div>
+    </figure>
+    <h3>Desktop</h3>
+    <p>A conversation bubble underneath the user’s response worked better in channels with more vertical space to take advantage of. The one issue was that AL used a little vertical space under the text box whether it appeared or not. This kept the text box from moving while you typed.</p>
+    <p>The bottom of the text box also worked as the progress bar, which held up across most channels.</p>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/active-listening/desktop.jpg" alt="An in-app desktop web survey with the respondent’s comment and an Active Listening follow-up bubble below it in the text box" loading="lazy" data-zoom width="1150" height="719">
+      </div>
+    </figure>
+    <h3>Settings</h3>
+    <p>Planning for the future, we designed a Settings page so customers could eventually select an AI agent and turn it on for any of their surveys.</p>
+    <figure class="fig-plain">
+      <div class="shot-frame">
+        <img src="images/active-listening/settings.png" alt="Wootric survey settings: an Active Listening agent picker set to the default Wootric Agent, which asks one short, neutral follow-up question, and an Active Listening checkbox on each survey" loading="lazy" data-zoom width="1040" height="900">
+      </div>
+    </figure>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="results" aria-labelledby="h-results">
+    <p class="kicker">Results</p>
+    <h2 id="h-results">What happened with Active Listening?</h2>
+    <p>This feature was designed, scoped, and planned to launch in Q4 2025. It would have been one of the largest updates to our standard surveys ever. We planned it with outside teams and engineering to scope every story needed.</p>
+    <p>After Press Ganey acquired InMoment in Q2 2025, the project was put on hold and then cancelled.</p>
+  </section>
+
+  <hr class="divider">
+  <section class="block" id="takeaways" aria-labelledby="h-take">
+    <p class="kicker">Takeaways</p>
+    <h2 id="h-take">What I learned from the process</h2>
+    <ul class="items items--bullets">
+      <li><strong>Engineering first.</strong> Some designs depend so heavily on developers that the process can't really start until the technical constraints are hammered out. This was one of those projects.</li>
+      <li><strong>Real-world examples.</strong> It's important to look at your designs in the context of real-world examples. Without looking at mobile surveys on different screen sizes, inside a mobile browser window, with the keyboard up, it would be easy to miss that vertical space was at a premium.</li>
+      <li><strong>Some designs never get made.</strong> As much as I loved this design and looked forward to getting it into customers' hands, business comes first. Unfortunately, this one only lives in my case study.</li>
+    </ul>
+    <p>Overall, I think there is a place for AI in the future of customer feedback. The biggest challenge for a well-rounded survey product is doing it in a way that gets actionable feedback. Here's how I'd approach it:</p>
+    <ol class="items items--numbered">
+      <li>Survey users in the product, in the moment. Have AI create short one-question prompts, then ask the user. Make it seem like it's not a chatbot. Users don't like the idea of never-ending questions.</li>
+      <li>Repeat AI questions enough to reach statistical significance. For example, if one user mentions issues with importing, find similar users and ask them the same question.</li>
+      <li>Have AI ask follow-up questions only if they could lead to better answers. Don't over-survey if it's not needed.</li>
+    </ol>
+  </section>
+
+  <nav class="next" aria-label="More case studies">
+    <a class="next-back" href="index.html#case-studies">← All case studies</a>
+    <a class="next-card" href="resume-pg-forsta.html">
+      <img src="images/v3/card-press-ganey.jpg" alt="" loading="lazy" width="240" height="147">
+      <span class="txt">
+        <span class="kicker">Next case study</span>
+        <span class="ttl">Four Projects @ Press Ganey</span>
+        <span class="sub">AI, custom surveys, &amp; web accessibility</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+</main>
+
+<footer class="site-footer">© Daniel Pitrowiski 2026 · <a href="mailto:danpitrowiski@gmail.com">danpitrowiski@gmail.com</a></footer>
+<script src="js/lightbox.js"></script>
+<script src="js/v3.js"></script>
+<script src="js/danai.js" defer></script>
+<script data-goatcounter="https://danpitrowiski.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

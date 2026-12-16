@@ -32,6 +32,7 @@
     'enthuse': ['Enthuse case study', 'enthuse.html'],
     'article-great-designer-portfolio': ['Portfolio article', 'article-great-designer-portfolio.html'],
     'knight': ['Knight of the Living Dead', 'knight.html'],
+    'ai-active-listening': ['Active Listening case study', 'ai-active-listening.html'],
     'resume': ['Resume', RESUME],
     'email': ['Email Dan', 'mailto:' + EMAIL]
   };

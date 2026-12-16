@@ -2,8 +2,8 @@ DANIEL PITROWISKI
 Senior Product Designer
 San Francisco, CA | danpitrowiski.github.io | danpitrowiski@gmail.com | 
 
-Senior Product Designer with 16+ years experience in B2B SaaS and leading design from startup to
-acquisition. Designed AI-powered CXInsights a full 2-years before ChatGPT.
+Senior Product Designer with 16+ years experience in B2B SaaS. I design AI products people trust.
+Designed AI-powered CXInsights a full 2-years before ChatGPT.
 
 
 WORK EXPERIENCE
@@ -11,7 +11,7 @@ WORK EXPERIENCE
 
 PRESS GANEY (acquired InMoment, before Qualtrics acquired them)
 Senior Product Designer | May 2025 - June 2026
-   ●​ Senior member of a 10-person team, managing $5M+ in ARR across 80+ countries serving
+   ●​ Senior member of a 10-person team, managing $10M+ in ARR across 80+ countries serving
        enterprise customers including Foot Locker, DocuSign, Zoom, and Glassdoor.
    ●​ Designed AI/ML survey feature that prompts survey users with follow-up questions, which
        in testing showed it would increase the volume of open-ended responses by 10%.
@@ -40,9 +40,11 @@ Lead Product Designer | November 2015 - December 2020
    ●​ Gave all-hands Data Analysis presentations showing user pain points that kicked-off our
        design of CXI.
 VACATIA
-Product Manager and UX Designer | August 2013 - June 2014
+UX Designer | August 2013 - June 2014
    ●​ Created Zendesk automations for the Customer Service team to close tickets 20% faster.
    ●​ Raised customer satisfaction (CSAT) from the low 3’s to 3.9.
+   ●​ Simplified property listing by designing a guided 3-step flow for property details and
+        document upload.
 
 
 ENTHUSE

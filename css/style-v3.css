@@ -122,22 +122,25 @@ h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
 /* Light/dark toggle: a small outlined pill. One icon at a time; the sun sits left
    in light mode, the moon right in dark. Figma: "Theme toggle" in Portfolio Exploration. */
 .theme-toggle {
-  position: relative; flex: none; width: 36px; height: 20px; padding: 0;
-  border: 1px solid var(--v3-ink); border-radius: 999px;
-  background: var(--v3-card); color: var(--v3-ink); cursor: pointer; overflow: hidden;
-  transition: background-color .15s ease, border-color .15s ease;
+  /* Drawn at 36×20, but transparent top and bottom borders make the hit area
+     24px tall (WCAG 2.5.8). The outline is an inset shadow on the padding box. */
+  position: relative; flex: none; width: 36px; height: 24px; padding: 0;
+  border: 2px solid transparent; border-inline-width: 0; border-radius: 999px;
+  background: var(--v3-card); background-clip: padding-box; box-shadow: inset 0 0 0 1px var(--v3-ink);
+  color: var(--v3-ink); cursor: pointer; overflow: hidden;
+  transition: background-color .15s ease, box-shadow .15s ease;
 }
 /* Hover: a faint ink tint and the visible icon turns and grows a touch.
    Press: it squeezes. Release: the icons trade places with a small overshoot.
    aria-checked (kept in sync by v3.js) says which icon is showing. */
-.theme-toggle:hover { background: color-mix(in srgb, var(--v3-ink) 7%, var(--v3-card)); }
-.theme-toggle:active { background: color-mix(in srgb, var(--v3-ink) 14%, var(--v3-card)); }
+.theme-toggle:hover { background-color: color-mix(in srgb, var(--v3-ink) 7%, var(--v3-card)); }
+.theme-toggle:active { background-color: color-mix(in srgb, var(--v3-ink) 14%, var(--v3-card)); }
 .theme-toggle svg {
-  position: absolute; top: 3px; width: 12px; height: 12px;
+  position: absolute; top: 4px; width: 12px; height: 12px;
   transition: opacity .2s cubic-bezier(.22, 1, .36, 1), transform .28s cubic-bezier(.34, 1.56, .64, 1);
 }
-.theme-toggle .tt-sun { left: 3px; }
-.theme-toggle .tt-moon { right: 3px; opacity: 0; transform: scale(.5) rotate(45deg); }
+.theme-toggle .tt-sun { left: 4px; }
+.theme-toggle .tt-moon { right: 4px; opacity: 0; transform: scale(.5) rotate(45deg); }
 :root[data-theme="dark"] .theme-toggle .tt-sun { opacity: 0; transform: scale(.5) rotate(-45deg); }
 :root[data-theme="dark"] .theme-toggle .tt-moon { opacity: 1; transform: none; }
 @media (prefers-color-scheme: dark) {
@@ -191,10 +194,12 @@ h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
 
 .intro { padding: 50px 0; text-align: center; }
 .intro h1 {
-  max-width: 760px; margin: 0 auto;
-  font: 600 50px/1.12 var(--f-sans); letter-spacing: -.02em; color: var(--v3-ink);
+  margin: 0 auto;
+  font: 600 clamp(34px, 5.3vw, 46px)/1.12 var(--f-sans); letter-spacing: -.02em; color: var(--v3-ink);
   text-wrap: balance;
 }
+/* each sentence on its own line; on phones each one wraps */
+.intro h1 .intro-line { display: block; }
 .intro p { margin-top: 20px; font-size: 17px; line-height: 1.65; color: var(--v3-soft); }
 
 .cases { list-style: none; margin: 0 auto; padding: 0 0 80px; max-width: 800px; display: grid; gap: 56px; }
@@ -249,6 +254,8 @@ a.row-hit:hover { text-decoration: none; }
 .cs figcaption {
   margin-top: 10px; font: 400 13px/1.5 var(--f-sans); color: var(--v3-soft);
 }
+/* Empty caption slots stay in the markup, ready to fill, but take no space. */
+.cs figcaption:empty { display: none; }
 .cs figure { margin-top: 8px; }
 .cs .lead-media { margin-top: 0; }
 .cs h1 {
@@ -279,6 +286,9 @@ a.row-hit:hover { text-decoration: none; }
 .block { padding-top: 40px; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; }
 .block h2 { font: 600 32px/1.2 var(--f-sans); letter-spacing: -.02em; color: var(--v3-ink); }
 .block h3 { max-width: 640px; font: 600 20px/1.35 var(--f-sans); color: var(--v3-ink); }
+/* A subheading mid-section gets twice the space above as below, so it reads as
+   the start of what follows, not the end of what came before. */
+.block > :not(h2, .kicker) + h3 { margin-top: 16px; }
 :where(.cs) p { color: var(--v3-body); }
 .block > p:not([class]), .prose { max-width: 640px; font-size: 18px; line-height: 1.6; color: var(--v3-body); }
 
@@ -585,11 +595,14 @@ body.lb-lock { overflow: hidden; }
   body { font-size: 17px; }
   .masthead, .masthead--case { padding: 16px; }
   .wordmark { font-size: 26px; }
-  .theme-toggle { width: 44px; height: 24px; }
-  .theme-toggle svg { top: 5px; }
-  .theme-toggle .tt-sun { left: 5px; }
-  .theme-toggle .tt-moon { right: 5px; }
-  .crumb { font-size: 15px; }
+  .theme-toggle { width: 44px; height: 24px; border-width: 0; }
+  .theme-toggle svg { top: 6px; }
+  .theme-toggle .tt-sun { left: 6px; }
+  .theme-toggle .tt-moon { right: 6px; }
+  .crumb { font-size: 15px; white-space: nowrap; }
+  /* Phones keep only "← Home" so the masthead links fit on one line. */
+  .crumb .sep, .crumb a.here { display: none; }
+  .masthead nav { gap: 14px; }
   .home { padding: 0 16px; }
   .intro { padding: 32px 0 40px; }
   .intro h1 { font-size: 34px; }
@@ -628,7 +641,8 @@ body.lb-lock { overflow: hidden; }
   .tagset [role="tablist"] { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
   .tagset [role="tab"] { white-space: nowrap; flex: none; }
   .tagset-head { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .tagset-list { height: 360px; }
+  /* Phones: the list grows with the page instead of scrolling inside it. */
+  .tagset-list { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .tagset-list div { grid-template-columns: 1fr; gap: 2px; }
   .next-card { flex-direction: column; align-items: stretch; }
   .next-card img { width: 100%; }

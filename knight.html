@@ -63,6 +63,7 @@
   <p class="crumb"><a href="index.html">← Home</a><span class="sep">/</span><a class="here" href="index.html#side-projects">Side Projects</a></p>
   <nav aria-label="Elsewhere">
     <a href="https://www.linkedin.com/in/danpitrowiski/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:danpitrowiski@gmail.com">Email</a>
     <a href="Daniel%20Pitrowiski%20-%20Senior%20Product%20Designer.pdf" target="_blank" rel="noopener">Resume</a>
     <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg></button>
   </nav>
@@ -74,7 +75,8 @@
     <li><a href="#design">Designing the game</a></li>
     <li><a href="#goal">The goal</a></li>
     <li><a href="#solution">The solution</a></li>
-    <li><a href="#outcome">The outcome</a></li>
+    <li><a href="#outcome">Result</a></li>
+    <li><a href="#learnings">Next time</a></li>
     <li><a href="#play">Play it</a></li>
   </ol>
 </nav>
@@ -102,7 +104,7 @@
     <p>Knight of the Living Dead is a roguelike RPG inspired by games like Final Fantasy and Darkest Dungeon. You play the Undead Knight, fighting your way to the king to take back your kingdom.</p>
     <p>The whole game runs in the browser, built with HTML, CSS, and jQuery. Players who make it to the end see weather effects: rain, thunder, and a darkening sky.</p>
     <div class="play">
-      <a class="btn" href="https://danpitrowiski.github.io/knight-of-the-living-dead/">Play the game</a>
+      <a class="btn" href="https://danpitrowiski.github.io/knight-of-the-living-dead/" target="_blank" rel="noopener">Play the game ↗</a>
     </div>
   </section>
 
@@ -130,7 +132,7 @@
   <section class="block" id="goal" aria-labelledby="h-goal">
     <p class="kicker">Goal</p>
     <h2 id="h-goal">The goal</h2>
-    <p>From the feedback I gathered, the feature people wanted most was cool skills to use. So the goal was a system where your character gains new skills, uses them in battle, and can understand what each one does. Each time you level up, you choose between upgrades, so no two runs build the same knight.</p>
+    <p>As I was developing the game, I sent it to friends and family to test. From their feedback, the feature people wanted most was skills to use beyond a normal attack. So the goal was a system where your character gains new skills, uses them in battle, and can understand what each one does. Each time you level up, you choose between upgrades, so no two runs build the same knight.</p>
     <figure class="fig-narrow">
       <div class="shot-frame">
         <img src="images/perks-and-skills.png" alt="Level 1 perk screen offering three choices: upgrade your weapon, up your accuracy, or choose a new skill" loading="lazy" data-zoom>
@@ -166,10 +168,11 @@
     <p>The hardest part was tracking active skills and resetting the character when a skill ran out. That's what the <code>adjHero</code> and <code>negHero</code> functions are for: one applies the bonus, the other removes it.</p>
   </section>
 
+
   <hr class="divider">
   <section class="block" id="outcome" aria-labelledby="h-outcome">
-    <p class="kicker">Outcome</p>
-    <h2 id="h-outcome">The outcome</h2>
+    <p class="kicker">Result</p>
+    <h2 id="h-outcome">How did Skills turn out?</h2>
     <p>The hero can use 11 different skills, and the code that manages them is only 35 lines long, thanks to the skill objects. This function runs every turn. It counts down each active skill, and when one ends, it resets the hero's stats and tells the player.</p>
     <figure class="code">
       <figcaption>skills.js · skill counter</figcaption>
@@ -192,12 +195,20 @@
   </section>
 
   <hr class="divider">
+  <section class="block" id="learnings" aria-labelledby="h-learnings">
+    <p class="kicker">Learnings</p>
+    <h2 id="h-learnings">Here's what I would do next time</h2>
+    <p>I built the game entirely on my own, without a game engine. There are game environments out there where some of the problems I solved in code come pre-built. Now that I know as much as I do, I could expand on the game.</p>
+    <p><strong>Update:</strong> I've started rebuilding the game in Godot. Out of the box, it makes the build much easier than it was the first time.</p>
+  </section>
+
+  <hr class="divider">
   <section class="block" id="play" aria-labelledby="h-play">
     <p class="kicker">Try it</p>
     <h2 id="h-play">Play it</h2>
     <p>The game still runs in any modern browser. See how far you get before the king.</p>
     <div class="play">
-      <a class="btn" href="https://danpitrowiski.github.io/knight-of-the-living-dead/">Play Knight of the Living Dead</a>
+      <a class="btn" href="https://danpitrowiski.github.io/knight-of-the-living-dead/" target="_blank" rel="noopener">Play Knight of the Living Dead ↗</a>
       <a href="https://github.com/DanPitrowiski" target="_blank" rel="noopener">More on GitHub ↗</a>
     </div>
   </section>

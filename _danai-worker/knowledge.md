@@ -87,19 +87,21 @@ Two things I took from it.
 SOURCE: index
 TITLE: Homepage
 
-## Daniel Pitrowiski is known for leading startup design teams from zero to acquisition.
+## I design AI products people trust. 16 years building B2B SaaS products.
 
-Senior Product Designer @ Press Ganey
+Senior Product Designer, most recently at Qualtrics / Press Ganey
 
-- Building trust in AI auto-tagging / AI Enterprise Dashboards
+- AI Active Listening in Surveys / Designed 2025
 
-- CXInsights: AI feedback analysis that helped Wootric 3× its ARR / Design and Launch
+- Building trust in AI auto-tagging / AI / 2020–2026 / Live today
 
-- Running a design system as a team of one / Figma, Design System
+- CXInsights: AI feedback analysis that helped Wootric 3× its ARR / Solo Designer / 2020–2026 / Live today
 
-- Four Projects @ Press Ganey / AI, custom surveys, & web accessibility
+- Running a design system as a team of one / Figma / 2015–2026
 
-- Enthuse: 10,000 sign-ups in one launch week / iOS, Android
+- Four Projects @ Press Ganey / AI, custom surveys, & web accessibility / 2025–2026
+
+- Enthuse: 10,000 sign-ups in one launch week / iOS, Android / 2010–2013
 
 ## Articles
 
@@ -127,7 +129,7 @@ Practical product leadership for startups.
 
 Qualtrics/Press Ganey / Senior Product Designer
 
-Wootric was acquired by InMoment in 2020, Press Ganey in 2025, and Qualtrics in 2026. Led integration as the most senior member of the team. Designed AI Active Listening for surveys.
+Wootric was acquired by InMoment in 2021, Press Ganey in 2025, and Qualtrics in 2026. Led integration as the most senior member of the team. Designed AI Active Listening for surveys.
 
 - 2020–2025
 
@@ -165,7 +167,7 @@ A roguelike RPG built entirely in HTML, CSS, and jQuery.
 
 Hi there, hello! 👋
 
-After work I'm usually onto a personal project. I've written 3 novels, tried standup comedy, and game design. But for now I’m focused to being a great dad.
+After work I'm usually onto a personal project. I've written 3 novels, tried standup comedy, and game design. But for now I’m focused on being a great dad.
 
 I'm also a big fan of spicy food 🌶️, long runs 🏃, and Boston sports ⚾.
 
@@ -191,7 +193,7 @@ Lead Product Designer
 
 Timeline
 
-2015–2025
+2015–2020
 
 Team
 
@@ -217,10 +219,6 @@ survey responses stored
 
 account churn
 
-80+
-
-countries
-
 Overview
 
 ## What is Wootric?
@@ -233,9 +231,9 @@ CXInsights (CXI) is the enterprise layer built on top of it. It pulls feedback f
 
 Customer Success Manager
 
-[Image: CXInsights executive dashboard with CSAT overall, top themes, feedback breakdown, CSAT by agent and CSAT by plan]
+[Image: CXInsights Executive Dashboard with four reports: Overall NPS of 48 with promoter, passive and detractor bars, Recent Enterprise Feedback with reply, forward, note and mark complete actions, Overall Sentiment by Role, and a feedback breakdown of what detractors are talking about by tag]
 
-CXInsights executive dashboard, configured for a customer support team.
+CXInsights executive dashboard after converting to an InMoment color scheme.
 
 Role
 
@@ -411,7 +409,11 @@ Feedback cards went through the most iterations. They had to be easy to scan, lo
 
 [Image: Feedback card exploration: a large score with an overall sentiment dropdown above the comment and tags]
 
-Everything was tried, and some were much more succesful than others.
+Everything was tried, and some were much more successful than others.
+
+[Image: Three final feedback cards: Portuguese comments with English translations below, a green or red edge for overall sentiment, sentiment-colored tags such as PRODUCT and DASHBOARD, and the email, date and score in a column on the right]
+
+The best design in the end was the one above. For this design, color was used sparingly to reflect sentiment, either overall for the whole comment or for each individual tag. To maximize readability, the feedback cards used two columns. The left column is the comment, and the right is a concise list of the most important properties customers wanted to see. Sentiment could be changed by hovering over a tag or by clicking into the feedback card.
 
 ### Executive Dashboard
 
@@ -421,7 +423,33 @@ The Executive Dashboard experiments were all about what made reports easy to rea
 
 [Image: Executive Dashboard exploration: an overall NPS of 56 with detractor, passive and promoter bars, a sentiment donut for the BUGS tag, CES by tag, and a compact CSAT trend chart]
 
-[Image: CX Team dashboard exploration: NPS for each product with a monthly trend, top detractor themes over time, and CES of the most popular tags]
+[Image: Executive Dashboard exploration: reports with solid colored headers for Pricing Plan CSAT with a monthly trend chart, Country NPS, Feedback Breakdown Tags and CES of Tags]
+
+These are some of the Executive Dashboard report designs we tried.
+
+[Image: The Executive Dashboard design that tested best: CSAT for each pricing plan as a table with change arrows beside a monthly CSAT line chart, a second monthly CSAT chart, and a table of CES for the most popular tags, each report with its own accent color]
+
+The final Executive Dashboard design we went with.
+
+The CXI Executive Dashboard that performed the best was the one above. It used color more sparingly. Each type of report had its own color designation. For reports that needed to use colors to draw graphs, users said colors could get “overwhelming” in other designs.
+
+These chart designs did end up differing from the result in production. Our team decided to use a chart plugin to speed up deployment. We adapted what we could to match the designs as closely as possible.
+
+### Never made it to production
+
+A few designs that never made it to production.
+
+[Image: Comparison report: CSAT for each pricing plan, comparing United States and Europe in a table and a grouped bar chart, with tabs to switch or add comparisons]
+
+Comparison Reports
+
+[Image: Create Report onboarding: a modal asking which type of CSAT report to create, with large and small overall score reports and comparison reports, each with a preview and example questions it can answer]
+
+Create Report onboarding
+
+[Image: Ring report: sentiment of the BUGS tag as a ring chart, with 131 responses with comments split into 46% positive, 34% neutral and 20% negative]
+
+Ring Report
 
 ### Rapid prototyping
 
@@ -449,7 +477,7 @@ We built in layers, each one tested with customers.
 
 Outcome
 
-## Outcome
+## Results After Launch
 
 80%
 
@@ -485,11 +513,21 @@ Reviews from G2, written by Wootric customers.
 
 Takeaway
 
-## Conclusion
+## My takeaways
 
-My first lesson, learned firsthand, was that customer data is unstructured and messy. You can design for ideal circumstances, but the better you prepare for edge cases, the more solid the experience. My second lesson still applies today: most CX dashboards still show empty screens because of bad data. The more empty results users see, the faster you lose their trust, even if the underlying problem was their data all along.
+- Live customer data. When you build dashboards, reports and other views where the UI depends on customers’ data, I think it’s important to get that data in your hands right away. I think our reports could have been designed better if we had looked at them through the lens of real-world data.
 
-Lastly, with how AI has taken over, I’m glad I was there on the ground floor in 2020.
+- Live reports over saved reports. Our biggest success with CXI, I think, came from leaning into live reports and pages that loaded quickly. The Feedback Breakdown was a success because it showed live data you could drill into with a click. Still today, many dashboards suffer from the same problem: a user saves a report, reloads it, and is confused when it comes back blank.
+
+- If I had to do it again. Many things:
+
+- In the end, our reports UI used a report plugin in the code. It turns out creating charts is really hard, and the plugin constrained the UI. With more research, maybe we could have found an option with more flexibility.
+
+- Launch a feature that creates a layer between imported customer data and the backend, where customers can clean, rename, or re-type data. It would have saved a lot of manual work later.
+
+- Focus on actionable insights as a layer on top of the data, instead of separate from it. The insights we created weren’t as actionable because they were hard to navigate to.
+
+Overall, it was a gigantic app to design, build, and release, and I’m proud of the work our team did together to launch it when we did.
 
 ## Press
 
@@ -520,6 +558,18 @@ Lead Product Designer
 Focus
 
 AI tagging and sentiment
+
+96.5%
+
+tagging accuracy, tested against a customer’s own team
+
+500
+
+new responses in that test
+
+6
+
+industry tag sets, built with customers
 
 Context
 
@@ -569,7 +619,7 @@ Add reporting customers can act on, and limit manual work.
 
 Research
 
-## Listening to Enterprise customers
+## Listening to enterprise customers
 
 After a dozen interviews with Enterprise customers, we narrowed down the list of issues.
 
@@ -947,9 +997,7 @@ Feedback
 
 ## What customers asked for
 
-“If I update a tag or sentiment, that should update the model.”
-
-Frequent Customer Question
+Customers often asked: “If I update a tag or sentiment, that should update the model.”
 
 ### Why we said no
 
@@ -959,9 +1007,7 @@ Frequent Customer Question
 
 [Image: A feedback comment with its tags, zoomed in on a single tag being changed]
 
-“Can I play with the model?”
-
-Frequent Customer Question
+Customers often asked: “Can I play with the model?”
 
 ### Why we said no
 
@@ -1074,9 +1120,23 @@ Ratio
 
 1 designer to 10 developers
 
+1:10
+
+designer to developers
+
+8
+
+survey channels in one system
+
+1,000+
+
+QA scenarios for a single survey change
+
 In a startup the goal is efficiency. You need to understand how to maximize your output while minimizing the time it takes. All while keeping quality and consistency.
 
 A design system is one of the best ways to maintain that quality and consistency. The challenge is balancing the time to maintain one.
+
+Context
 
 ## Overview
 
@@ -1108,6 +1168,8 @@ For Wootric there was one component library for the app and another for the surv
 
 Lastly, QA for consistency. This might not be true of how most design systems are maintained. But for our surveys that would run across a huge variety of channels, without QA we couldn’t be sure of our work.
 
+How I worked
+
 ## Process
 
 This is how our typical process would go in a given sprint and how it would include the design system.
@@ -1132,6 +1194,8 @@ Since I joined, I ran the sprint planning meetings and created most of the cards
 
 Updating the design system was often left until after the feature was released, so any last-minute changes we made in development could be captured.
 
+Feedback
+
 ## Measuring & iterating
 
 ### Qualitative
@@ -1153,6 +1217,8 @@ Our main goals were these:
 - Optimize QA to catch issues and design inconsistencies before release.
 
 FullStory was the main resource for measuring the experience in the app.
+
+Surveys
 
 ## Survey design system: uniform across devices
 
@@ -1196,17 +1262,19 @@ The QA matrix for NPS surveys. Each survey variation links to its test page.
 
 A design system could only take our survey design so far. QA was the polish.
 
+Results
+
 ## Outcomes
 
 Our design system evolved over time, with successes and some issues along the way.
 
 ### Positives
 
-- Resource. It was a great resource for developers. Whenever a developer asked a design question, it was the place people pointed to.
+- Documented. It was a great resource for developers. Whenever a developer asked a design question, it was the place people pointed to.
 
 - Efficient. When designs had short deadlines, it made getting to final screens much faster.
 
-- Team cohesion. It was easier to talk about design with everyone once we had a standard to follow.
+- One Design Language. It was easier to talk about design with everyone once we had a standard to follow.
 
 ### Issues
 
@@ -1216,7 +1284,9 @@ Our design system evolved over time, with successes and some issues along the wa
 
 - Time. For me, there was only so much time in the day to finish tasks and keep things tidy. A clean design system is time-consuming work.
 
-## After Getting Acquired
+What changed
+
+## After Wootric was acquired
 
 [Image: Guiding Design Principles: Human, Consistent, Accessible, Performant and Mobile, each with three short guidelines and an illustration]
 
@@ -1227,6 +1297,8 @@ Our design system evolved over time, with successes and some issues along the wa
 New guiding design principles, InMoment personas and UX Kanban board.
 
 After getting acquired, my design system remained, and I maintained it, but a lot changed. My time was now split between Wootric and InMoment. Some shared components were added to Storybook. And user personas became blurred between us.
+
+Takeaway
 
 ## Takeaways
 
@@ -1262,7 +1334,7 @@ Timeline
 
 Team
 
-5
+10
 
 Partners
 
@@ -1274,11 +1346,15 @@ Foot Locker, Jack in the Box, DocuSign, Zoom, Glassdoor
 
 $10M+
 
-ARR platform, design led on a team of 5
+ARR platform, design led on a team of 10
 
-75%
+80+
 
-of CS issues resolved in the first week
+countries our surveys reached
+
+Passed AA audit
+
+led to 5 new customers
 
 6
 
@@ -1306,7 +1382,7 @@ I redesigned how AI insights were surfaced and acted on, around two goals:
 
 - Close the loop faster: Get customers doing their job faster.
 
-- Track It: We wanted to track the follow-up and push that data to integrated apps for others to see.
+- Track it: We wanted to track the follow-up and push that data to integrated apps for others to see.
 
 ### What shipped
 
@@ -1324,8 +1400,6 @@ The approved design for an AI-drafted response to a Google review, with editable
 
 Every response gets a workflow for following up: tag it, add a note, reply, forward, and mark it complete.
 
-[Image: A survey response with tags, an internal note being edited, and reply, forward, and mark complete actions]
-
 Closing the loop on a single response: tags, an internal note, and the actions that sync back to the platform.
 
 ### Result
@@ -1334,23 +1408,31 @@ Customers are building these steps into their everyday workflow. The biggest cha
 
 Project 2 of 4
 
-## Unified customer data across platforms
+## Web survey accessibility
 
 ### Problem
 
-Customer data was split across Salesforce, Intercom, our own database, Recurly, JIRA, and scattered spreadsheets. Most of it was only visible to the individual account manager who owned it, so nobody had a company-wide picture of who our customers were or how they were doing.
+Customers choose their own brand colors, and many of those choices make survey text hard to read. With surveys reaching people in more than 80 countries, unreadable text means lost responses and excluded customers.
 
 ### Key decision
 
-I designed a unified customer database around the people who would use it: Sales looking for upsell targets, Product needing a platform-wide view, and Customer Support needing full account context. The hardest design choice was linking individual accounts to their parent organizations, which had never been done before. We used Holistics, a self-service BI platform, so teams could query and build dashboards without waiting on an analyst.
+We set a goal to meet WCAG AA across the platform, from surveys to the admin to dashboards, and made contrast automatic so customers couldn't accidentally break it.
 
 ### What shipped
 
-Six disconnected systems consolidated into one shared customer database, queryable with SQL and visible company-wide.
+The survey picks black or white text automatically based on the background color the customer sets. In the rare cases where contrast still falls short, the admin shows a warning saying whether the design meets AA or AAA.
+
+[Image: An NPS survey with light blue buttons and dark numbers]
+
+Light buttons get dark text.
+
+[Image: The same NPS survey with dark navy buttons and white numbers]
+
+Dark buttons get white text, automatically.
 
 ### Result
 
-For the first time, Press Ganey had a company-wide view of the Wootric platform, and the database became a foundation for cross-functional teams. The new visibility led directly to upsell opportunities with customers likely to pay more, and recovered sales from demo accounts that had fallen through the cracks.
+The accessibility update led to fewer user experience issues, allowed us to pass customer audits, and to let all our customers know we were now AA compliant by default. Passing those audits led to 5 new customer accounts.
 
 Project 3 of 4
 
@@ -1372,8 +1454,6 @@ The biggest constraint on consistency was email platforms and older mobile devic
 
 ### What shipped
 
-[Image: The survey design admin switching between in-app web, email, iOS, and Android previews]
-
 The design admin. Switch channels and screen sizes to see exactly how a survey will look.
 
 ### Result
@@ -1382,31 +1462,23 @@ Several customers were extremely excited about the update. They had been conside
 
 Project 4 of 4
 
-## Web survey accessibility
+## Unified customer data across platforms
 
 ### Problem
 
-Customers choose their own brand colors, and many of those choices make survey text hard to read. With surveys reaching people in more than 80 countries, unreadable text means lost responses and excluded customers.
+Customer data was split across Salesforce, Intercom, our own database, Recurly, JIRA, and scattered spreadsheets. Most of it was only visible to the individual account manager who owned it, so nobody had a company-wide picture of who our customers were or how they were doing.
 
 ### Key decision
 
-We set a goal to meet WCAG AAA across the platform, from surveys to the admin to dashboards, and made contrast automatic so customers couldn't accidentally break it.
+I designed a unified customer database around the people who would use it: Sales looking for upsell targets, Product needing a platform-wide view, and Customer Support needing full account context. The hardest design choice was linking individual accounts to their parent organizations, which had never been done before. We used Holistics, a self-service BI platform, so teams could query and build dashboards without waiting on an analyst.
 
 ### What shipped
 
-The survey picks black or white text automatically based on the background color the customer sets. In the rare cases where contrast still falls short, the admin shows a warning saying whether the design meets AA or AAA.
-
-[Image: An NPS survey with light blue buttons and dark numbers]
-
-Light buttons get dark text.
-
-[Image: The same NPS survey with dark navy buttons and white numbers]
-
-Dark buttons get white text, automatically.
+Six disconnected systems consolidated into one shared customer database, queryable with SQL and visible company-wide.
 
 ### Result
 
-The accessibility update led to fewer user experience issues, allowed us to pass customer audits, and to let all our customers know we were now AAA compliant.
+For the first time, Press Ganey had a company-wide view of the Wootric platform, and the database became a foundation for cross-functional teams. The new visibility led directly to upsell opportunities with customers likely to pay more, and recovered sales from demo accounts that had fallen through the cracks.
 
 Outcome
 
@@ -1424,7 +1496,7 @@ The best use of AI was taking a job that should be automated, and automating it.
 SOURCE: enthuse
 TITLE: Case study: Enthuse
 
-## Enthuse: 10,000 sign-ups in one launch week
+## Enthuse: 10,000 sign‑ups in one launch week
 
 Company
 
@@ -1450,30 +1522,6 @@ Funding
 
 $1.3M raised, Dec 2012
 
-Context
-
-## Overview
-
-Sports teams didn't know who their most loyal fans were. Loyalty programs only covered season ticket holders, and fans had no easy way to earn real rewards for the time they put into following their teams.
-
-Enthuse was a mobile app that fixed that. Fans followed their teams, checked in at games or while watching from home, completed photo and walk-in challenges, and redeemed points for rewards: team gear, local discounts, and once-in-a-lifetime experiences like throwing out the first pitch. Schools and conferences got a turnkey loyalty program and a new way to sell sponsorships.
-
-I led Product Design and worked as a product manager on a small team: a CEO, a VP of Product, a lead engineer, and developers in France, Indonesia, Australia, and Boston. I designed the iOS, Android, and web experiences, and much of the marketing that put the app in front of fans at the stadium.
-
-Results
-
-## Impact
-
-- Mobile-First Design: It was important to meet the fans where they were in the stadium.
-
-- Localized: A fan needed to be able to open the app up anywhere in the country and find their local team to engage with.
-
-- Engagement Metrics: For our University partners they had almost no way to measure engagement prior to Enthuse. So it was important to measure and show them how quickly Enthuse could scale among their fans.
-
-- Scalable Designs: The Challenges, Rewards, Content Moderation, and Reporting needed to be turn-key for each new partner.
-
-- Partnership Focused: We worked closely with partners to adds users, but also give fans actual awesome rewards that would keep them coming back.
-
 12,500
 
 University of Miami fans on the app
@@ -1489,6 +1537,30 @@ RSVPs to games
 2 min
 
 for the ACC Championship gear reward to sell out
+
+Context
+
+## Overview
+
+Sports teams didn't know who their most loyal fans were. Loyalty programs only covered season ticket holders, and fans had no easy way to earn real rewards for the time they put into following their teams.
+
+Enthuse was a mobile app that fixed that. Fans followed their teams, checked in at games or while watching from home, completed photo and walk-in challenges, and redeemed points for rewards: team gear, local discounts, and once-in-a-lifetime experiences like throwing out the first pitch. Schools and conferences got a turnkey loyalty program and a new way to sell sponsorships.
+
+I led Product Design and worked as a product manager on a small team: a CEO, a VP of Product, a lead engineer, and developers in France, Indonesia, Australia, and Boston. I designed the iOS, Android, and web experiences, and much of the marketing that put the app in front of fans at the stadium.
+
+Results
+
+## Impact
+
+- Mobile-first design: It was important to meet the fans where they were in the stadium.
+
+- Localized: A fan needed to be able to open the app up anywhere in the country and find their local team to engage with.
+
+- Engagement metrics: For our University partners they had almost no way to measure engagement prior to Enthuse. So it was important to measure and show them how quickly Enthuse could scale among their fans.
+
+- Scalable designs: The Challenges, Rewards, Content Moderation, and Reporting needed to be turn-key for each new partner.
+
+- Partnership focused: We worked closely with partners to add users, but also give fans actual awesome rewards that would keep them coming back.
 
 University of Miami was Enthuse's first partner. In their first quarter, UMiami engagement was 2,325 completed challenges and 507 photo challenges. With how we designed Enthuse, the UMiami example was one we could replicate and scale to other orgs. Allowing Enthuse to partner with Atlantic Sun Conference, America East conference, Purdue University, and CSU Monterey Bay, the first Division II school on Enthuse, soon after.
 
@@ -1790,7 +1862,7 @@ As I've started to redesign my own portfolio, I started asking myself what could
 
 I didn't quite know when I started this. But it was time to find out what everyone else was doing and where the great ones stood out. So I went through 44 designers' portfolios and their 76 case studies to find out. Here is what I learned.
 
-## The Research Group
+## The research group
 
 productdesignportfolios.com[Image: The Product Design Portfolios homepage: Inspirational Product Design Portfolios, a collection of portfolios from product and UX/UI designers at leading tech companies, beside a collage of portfolio screenshots]
 
@@ -1800,7 +1872,7 @@ From my data pull, I found 44 homepages and 76 case studies to compare.
 
 With the list, I asked Claude to analyze each site for (1) common homepage sections, (2) common case study sections, and (3) the word count for each. Then I gathered all that data into a spreadsheet (linked here).
 
-## What's on a Homepage?
+## What's on a homepage?
 
 The same sections can add up to very different first impressions:
 
@@ -1862,7 +1934,7 @@ Awards, press, speaking | 3 | 7%
 
 Career history | 2 | 5%
 
-## What's in a Case Study?
+## What's in a case study?
 
 joependlebury.com[Image: Joe Pendlebury's case study title: £135m saved, Leadership wanted the navigational trend, I said no, three A/B tests backed me up]
 
@@ -1934,7 +2006,7 @@ FAQ | 4 | 5%
 
 Press / awards | 3 | 4%
 
-## Typical Length of Homepage and Case Study
+## Typical length of homepage and case study
 
 1,106
 
@@ -1946,9 +2018,9 @@ words on the average homepage (median 234)
 
 A case study is about a five-minute read. A homepage is usually under a minute.
 
-## Qualitative: What portfolios stood out? (in my opinion)
+## Qualitative: what portfolios stood out? (in my opinion)
 
-### Homepage standouts:
+### Homepage standouts
 
 - Strong hero one-liners with results. Having a strong statement above the fold with a clear result always caught my eye. I would always read it.
 
@@ -1968,7 +2040,7 @@ buzzusborne.com[Image: Buzz Usborne's homepage: a one-line pitch, then project c
 
 Buzz Usborne. Nothing flashy, and fast to read. A one-line pitch, then cards that explain each project.
 
-### Case Study standouts:
+### Case study standouts
 
 - Lead with the result. The most polished case studies lead with the outcome: £135m saved, doubling engagement, +15% conversion, etc.
 
@@ -1988,7 +2060,7 @@ joependlebury.com[Image: Joe Pendlebury's Next returns case study: a photo of ha
 
 Joe Pendlebury, Next returns. A photo of his paper sketches sits right under the title.
 
-## Advice for Other Designers
+## Advice for other designers
 
 - Lead with the result. If you have a number, put it in the title or the first line.
 
@@ -2006,7 +2078,7 @@ Joe Pendlebury, Next returns. A photo of his paper sketches sits right under the
 
 - It's never finished. I don't think any portfolio ever is. Treat it like a product: research it, ship it, and keep improving it.
 
-## My Top 10 Designer Portfolios
+## My top 10 designer portfolios
 
 After looking at these portfolios for days, here's my top 10. Click any screenshot to see more of the page.
 
@@ -2178,7 +2250,7 @@ Knight of the Living Dead is a roguelike RPG inspired by games like Final Fantas
 
 The whole game runs in the browser, built with HTML, CSS, and jQuery. Players who make it to the end see weather effects: rain, thunder, and a darkening sky.
 
-Play the game
+Play the game ↗
 
 Design
 
@@ -2204,7 +2276,7 @@ Goal
 
 ## The goal
 
-From the feedback I gathered, the feature people wanted most was cool skills to use. So the goal was a system where your character gains new skills, uses them in battle, and can understand what each one does. Each time you level up, you choose between upgrades, so no two runs build the same knight.
+As I was developing the game I sent it to friends and family to test. From feedback the feature people wanted most was skills to use beyond a normal attack. So the goal was a system where your character gains new skills, uses them in battle, and can understand what each one does. Each time you level up, you choose between upgrades, so no two runs build the same knight.
 
 [Image: Level 1 perk screen offering three choices: upgrade your weapon, up your accuracy, or choose a new skill]
 
@@ -2267,8 +2339,222 @@ Try it
 
 The game still runs in any modern browser. See how far you get before the king.
 
-Play Knight of the Living Dead
+Play Knight of the Living Dead ↗
 More on GitHub ↗
+
+---
+SOURCE: ai-active-listening
+TITLE: Case study: Designing AI Active Listening for Wootric surveys
+
+## Designing AI Active Listening for Wootric Surveys
+
+Company
+
+Qualtrics / Press Ganey / InMoment
+
+My role
+
+Senior Product Designer
+
+Status
+
+Designed and tested
+
+Context
+
+## Active Listening (AL)
+
+InMoment Active Listening is an AI feature I helped design for InMoment surveys. These are its key components:
+
+- AI Model that generates follow-up questions.
+
+- Custom models set in the backend.
+
+- Detail Strength word counter to set these rules:
+
+- # of words to start AL prompt.
+
+- # of words to stop AL prompt.
+
+- Design to show both in the survey.
+
+[Image: InMoment survey cards with Active Listening: a follow-up bubble asking “What was excellent?” beside a comment, and a Detail Strength meter that fills as the respondent writes]
+
+The problem
+
+## Problem
+
+- 01
+
+Active Listening was designed and built to use the InMoment app and work on InMoment surveys. To make it work on our Wootric platform, it would need to be rethought and redesigned.
+
+- 02
+
+Customers of both Wootric and InMoment requested the feature. Sales labeled it as a blocker to upsells.
+
+[Image: An InMoment long-form survey for a retail brand, with comment, voice, video and picture options and a Detail Strength meter asking for more detail]
+
+Goals
+
+## Objectives
+
+- 01
+
+### Cohesive design across all channels: web, mobile web, email, iOS, and Android.
+
+- 02
+
+### Work with engineering teams to determine what Active Listening AI model would work and how best to use it.
+
+- 03
+
+### Add reporting that gives customers actionable insights.
+
+Process
+
+## Approach
+
+### Discovery
+
+- Learn everything about Active Listening by talking with engineering.
+
+- Learn how customers use it now and see live examples.
+
+- Bring it to the Wootric engineering team to discuss.
+
+### Buy-in
+
+- Run the full project by the executive leadership team.
+
+### Design & Planning
+
+- Iterate through design ideas until one works. Get feedback.
+
+- Write the spec and discuss it again with engineering.
+
+Research
+
+## Survey Differences
+
+[Image: Side by side: an InMoment survey on a tablet, labeled browser based web survey and long-form, and a Wootric survey on a phone, labeled in-app web, native iOS and Android, and short-form]
+
+InMoment: browser based web survey, long-form. Wootric: in-app web, native iOS and Android, short-form.
+
+Challenges
+
+## Constraints to the Active Listening design
+
+- Speed. Custom models took 6-12s to respond, while Wootric users spent 5.6s on average finishing a survey.
+
+- Space. InMoment surveys loaded an entire web page. Wootric surveys appeared natively inside other apps, so the UI would need to be condensed.
+
+[Image: A full-page InMoment NPS survey for Titan Retail, with a large comment box, a Detail Strength meter and a photo upload]
+
+An example InMoment survey with Active Listening.
+
+[Image: The mobile web survey follow-up question on five screens: the original design, iPhone X and newer in a browser, iPhone 6/7/8, iPhone 5, and iPhone 5 with the keyboard open]
+
+Original Design - Mobile Web, iPhone X and newer (browser), iPhone 6/7/8, iPhone 5, and iPhone 5 with keyboard.
+
+- OAuth. Wootric and InMoment were different apps. Customers would need both apps for custom models.
+
+Exploration
+
+## What other designs did we consider?
+
+Fully AI survey. The initial designs were unconstrained. We considered an AI survey where the AI would prompt users with questions based on context clues. People thought this was “cool,” but it had issues:
+
+- Tracking. If the questions vary every time, how do you track questions and measure feedback?
+
+- Privacy. Would this feature work for hospitals and banks without exposing data?
+
+- Cost. Surveys were very cheap to run. By our estimates, AI would raise our costs 10x.
+
+[Image: Exploration 2 before typing: the empty comment box with a gray progress bar along its bottom edge]
+
+[Image: Exploration 2 while the AI thinks: the comment “The burger was cold when it arrived.” with a typing indicator in a bubble below the text box]
+
+[Image: Exploration 2 with the AI question: a bubble below the text box asks “Sorry it arrived cold. Can you tell me more about what held it up?”]
+
+A simple exploration of moving the AI chat bubble.
+
+Mobile-first surveys. I've highlighted mobile in some of our explorations because we wanted to make sure the design worked there, since it had the most constraints. In some designs we tried showing the AI chat bubble underneath the text box. The problem was keyboard focus. If the user was locked into the text box to type, they might never see the AI chat bubble.
+
+[Image: Exploration 3: a vertical progress bar beside the text box after 9 words, with the AI question below]
+
+[Image: Exploration 4: a red progress bar at the start, after 2 words]
+
+[Image: Exploration 5: the AI question and progress bar inside the text box after the respondent answers the first question]
+
+Other variations of simple components.
+
+- Clean text box. This made the text box really small on certain devices.
+
+- Red status bar. The negative color made users feel like they did something wrong.
+
+- Status line. It used slightly more space and didn't look as nice.
+
+Design Decisions
+
+## Here are some of the solutions we found
+
+### Wootric Model
+
+- One generic out-of-the-box model for all customers. In testing, response time averaged about 3s. It was the fastest model available, and its responses were still good.
+
+- Custom default reply was added to keep some level of customization. In testing, most AL responses were generic unless the first 4-5 words were specific.
+
+- Backend planning. Custom models would be designed to work on Wootric’s backend in case we ever needed to update.
+
+[Image: An Android survey for Grand Mission Donuts asking what should improve, with Quality selected, a comment starting “When I came in” and the default reply “Please let us know more about your experience.”]
+
+### Mobile
+
+The conversation bubble sat inside the user’s response to maximize attention and limit vertical space. The bottom of the text box worked as the progress bar.
+
+[Image: Active Listening on iOS, Android and mobile web: each survey shows the respondent’s comment with an AI follow-up question in a bubble, and a progress bar along the text box]
+
+iOS, Android, and Mobile Web
+
+### Desktop
+
+A conversation bubble underneath the user’s response worked better in channels with more vertical space to take advantage of. The one issue was that AL used a little vertical space under the text box whether it appeared or not. This kept the text box from moving while you typed.
+
+The bottom of the text box also worked as the progress bar, which held up across most channels.
+
+[Image: An in-app desktop web survey with the respondent’s comment and an Active Listening follow-up bubble below it in the text box]
+
+### Settings
+
+Planning for the future, we designed a Settings page so customers could eventually select an AI agent and turn it on for any of their surveys.
+
+[Image: Wootric survey settings: an Active Listening agent picker set to the default Wootric Agent, which asks one short, neutral follow-up question, and an Active Listening checkbox on each survey]
+
+Results
+
+## What happened with Active Listening?
+
+This feature was designed, scoped, and planned to launch in Q4 2025. It would have been one of the largest updates to our standard surveys ever. We planned it with outside teams and engineering to scope every story needed.
+
+After Press Ganey acquired InMoment in Q2 2025, the project was put on hold and then cancelled.
+
+Takeaways
+
+## What I learned from the process
+
+- Engineering first. Some designs depend so heavily on developers that the process can't really start until the technical constraints are hammered out. This was one of those projects.
+
+- Real-world examples. It's important to look at your designs in the context of real-world examples. Without looking at mobile surveys on different screen sizes, inside a mobile browser window, with the keyboard up, it would be easy to miss that vertical space was at a premium.
+
+- Some designs never get made. As much as I loved this design and looked forward to getting it into customers' hands, business comes first. Unfortunately, this one only lives in my case study.
+
+Overall, I think there is a place for AI in the future of customer feedback. The biggest challenge for a well-rounded survey product is doing it in a way that gets actionable feedback. Here's how I'd approach it:
+
+- Survey users in the product, in the moment. Have AI create short one-question prompts, then ask the user. Make it seem like it's not a chatbot. Users don't like the idea of never-ending questions.
+
+- Repeat AI questions enough to reach statistical significance. For example, if one user mentions issues with importing, find similar users and ask them the same question.
+
+- Have AI ask follow-up questions only if they could lead to better answers. Don't over-survey if it's not needed.
 
 ---
 SOURCE: resume
@@ -2278,14 +2564,14 @@ DANIEL PITROWISKI
 Senior Product Designer
 San Francisco, CA | danpitrowiski.github.io | danpitrowiski@gmail.com | 
 
-Senior Product Designer with 16+ years experience in B2B SaaS and leading design from startup to
-acquisition. Designed AI-powered CXInsights a full 2-years before ChatGPT.
+Senior Product Designer with 16+ years experience in B2B SaaS. I design AI products people trust.
+Designed AI-powered CXInsights a full 2-years before ChatGPT.
 
 WORK EXPERIENCE
 
 PRESS GANEY (acquired InMoment, before Qualtrics acquired them)
 Senior Product Designer | May 2025 - June 2026
- - Senior member of a 10-person team, managing $5M+ in ARR across 80+ countries serving
+ - Senior member of a 10-person team, managing $10M+ in ARR across 80+ countries serving
  enterprise customers including Foot Locker, DocuSign, Zoom, and Glassdoor.
  - Designed AI/ML survey feature that prompts survey users with follow-up questions, which
  in testing showed it would increase the volume of open-ended responses by 10%.
@@ -2312,9 +2598,11 @@ Lead Product Designer | November 2015 - December 2020
  - Gave all-hands Data Analysis presentations showing user pain points that kicked-off our
  design of CXI.
 VACATIA
-Product Manager and UX Designer | August 2013 - June 2014
+UX Designer | August 2013 - June 2014
  - Created Zendesk automations for the Customer Service team to close tickets 20% faster.
  - Raised customer satisfaction (CSAT) from the low 3’s to 3.9.
+ - Simplified property listing by designing a guided 3-step flow for property details and
+ document upload.
 
 ENTHUSE
 Lead UI/UX and Product Manager | December 2010 - July 2013

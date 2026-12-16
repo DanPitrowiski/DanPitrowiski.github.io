@@ -18,6 +18,9 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="css/style-v3.css">
 <link rel="stylesheet" href="css/danai.css">
+<style>
+.cs--framed .fig-small .shot-frame > img { max-width: 471px; margin-inline: auto; }
+</style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -31,6 +34,7 @@
   <p class="crumb"><a href="index.html">← Home</a><span class="sep">/</span><a class="here" href="index.html#case-studies">Case Studies</a></p>
   <nav aria-label="Elsewhere">
     <a href="https://www.linkedin.com/in/danpitrowiski/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:danpitrowiski@gmail.com">Email</a>
     <a href="Daniel%20Pitrowiski%20-%20Senior%20Product%20Designer.pdf" target="_blank" rel="noopener">Resume</a>
     <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg></button>
   </nav>
@@ -50,7 +54,7 @@
     <li><a href="#sequencing">Sequencing</a></li>
     <li><a href="#outcome">Outcome</a></li>
     <li><a href="#reviews">Reviews</a></li>
-    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#conclusion">Takeaways</a></li>
   </ol>
 </nav>
 
@@ -66,17 +70,16 @@
   <dl class="facts">
     <div><dt>Company</dt><dd>Wootric (acquired by InMoment, Jan 2021)</dd></div>
     <div><dt>My role</dt><dd>Lead Product Designer</dd></div>
-    <div><dt>Timeline</dt><dd>2015–2020</dd></div>
+    <div><dt>Timeline</dt><dd>2020–2026</dd></div>
     <div><dt>Team</dt><dd>10 engineers, CEO, CTO, & 3 interns</dd></div>
     <div><dt>Customers</dt><dd>DocuSign, Zoom, Glassdoor, HSBC</dd></div>
     <div><dt>Scope</dt><dd>Design, product, QA, data visualization</dd></div>
   </dl>
 
-  <div class="stats key-results">
+  <div class="stats stats--3 key-results">
     <div><p class="stat-num">3×</p><p class="stat-cap">ARR growth from new enterprise customers over 2 years</p></div>
     <div><p class="stat-num">3B+</p><p class="stat-cap">survey responses stored</p></div>
     <div><p class="stat-num">~1%</p><p class="stat-cap">account churn</p></div>
-    <div><p class="stat-num">80+</p><p class="stat-cap">countries</p></div>
   </div>
 
   <hr class="divider">
@@ -88,8 +91,8 @@
     <blockquote class="pull"><p>“NPS on Steroids”</p><cite><strong>Customer Success Manager</strong></cite></blockquote>
     <figure>
       <div class="shot-frame">
-        <img src="images/wootric/CXI-Customer-Support-Reporting.png" alt="CXInsights executive dashboard with CSAT overall, top themes, feedback breakdown, CSAT by agent and CSAT by plan" loading="lazy" data-zoom width="1437" height="1262">
-        <figcaption>CXInsights executive dashboard, configured for a customer support team.</figcaption>
+        <img src="images/wootric/cxi-executive-dashboard.png" alt="CXInsights Executive Dashboard with four reports: Overall NPS of 48 with promoter, passive and detractor bars, Recent Enterprise Feedback with reply, forward, note and mark complete actions, Overall Sentiment by Role, and a feedback breakdown of what detractors are talking about by tag" loading="lazy" data-zoom width="1423" height="905">
+        <figcaption>CXInsights executive dashboard after converting to an InMoment color scheme.</figcaption>
       </div>
     </figure>
   </section>
@@ -244,24 +247,50 @@
         <figcaption>Everything was tried, and some were much more successful than others.</figcaption>
       </div>
     </figure>
+    <figure class="fig-narrow">
+      <div class="shot-frame">
+        <img src="images/wootric/cxi-card-final.png" alt="Three final feedback cards: Portuguese comments with English translations below, a green or red edge for overall sentiment, sentiment-colored tags such as PRODUCT and DASHBOARD, and the email, date and score in a column on the right" loading="lazy" data-zoom width="802" height="688">
+      </div>
+    </figure>
+    <p>The best design in the end was the one above. For this design, color was used sparingly to reflect sentiment, either overall for the whole comment or for each individual tag. To maximize readability, the feedback cards used two columns. The left column is the comment, and the right is a concise list of the most important properties customers wanted to see. Sentiment could be changed by hovering over a tag or by clicking into the feedback card.</p>
     <h3>Executive Dashboard</h3>
     <p>The Executive Dashboard experiments were all about what made reports easy to read, and what would look best when our customers put them in an executive report.</p>
     <figure>
       <div class="shot-frame">
-        <img src="images/wootric/cxi-exec-dashboard-expanded.png" alt="Executive Dashboard exploration: CSAT by pricing plan with a monthly trend chart, above tables for top country NPS scores, feedback breakdown tags and CES by tag, each with a highlighted score column" loading="lazy" data-zoom width="1440" height="903">
-        <figcaption></figcaption>
+        <div class="grid-3">
+          <img src="images/wootric/cxi-exec-dashboard-expanded.png" alt="Executive Dashboard exploration: CSAT by pricing plan with a monthly trend chart, above tables for top country NPS scores, feedback breakdown tags and CES by tag, each with a highlighted score column" loading="lazy" data-zoom width="1440" height="903">
+          <img src="images/wootric/cxi-exec-dashboard-small-reports.png" alt="Executive Dashboard exploration: an overall NPS of 56 with detractor, passive and promoter bars, a sentiment donut for the BUGS tag, CES by tag, and a compact CSAT trend chart" loading="lazy" data-zoom width="1440" height="1274">
+          <img src="images/wootric/cxi-exec-dashboard-colored-headers.png" alt="Executive Dashboard exploration: reports with solid colored headers for Pricing Plan CSAT with a monthly trend chart, Country NPS, Feedback Breakdown Tags and CES of Tags" loading="lazy" data-zoom width="1440" height="903">
+        </div>
+        <figcaption>These are some of the Executive Dashboard report designs we tried.</figcaption>
       </div>
     </figure>
     <figure>
       <div class="shot-frame">
-        <img src="images/wootric/cxi-exec-dashboard-small-reports.png" alt="Executive Dashboard exploration: an overall NPS of 56 with detractor, passive and promoter bars, a sentiment donut for the BUGS tag, CES by tag, and a compact CSAT trend chart" loading="lazy" data-zoom width="1440" height="1274">
-        <figcaption></figcaption>
+        <img src="images/wootric/cxi-exec-dashboard-final.png" alt="The Executive Dashboard design that tested best: CSAT for each pricing plan as a table with change arrows beside a monthly CSAT line chart, a second monthly CSAT chart, and a table of CES for the most popular tags, each report with its own accent color" loading="lazy" data-zoom width="1440" height="887">
+        <figcaption>The final Executive Dashboard design we went with.</figcaption>
+      </div>
+    </figure>
+    <p>The CXI Executive Dashboard that performed the best was the one above. It used color more sparingly. Each type of report had its own color designation. For reports that needed to use colors to draw graphs, users said colors could get “overwhelming” in other designs.</p>
+    <p>These chart designs did end up differing from the result in production. Our team decided to use a chart plugin to speed up deployment. We adapted what we could to match the designs as closely as possible.</p>
+    <h3>Never made it to production</h3>
+    <p>A few designs that never made it to production.</p>
+    <figure>
+      <div class="shot-frame">
+        <img src="images/wootric/cxi-comparison-report.png" alt="Comparison report: CSAT for each pricing plan, comparing United States and Europe in a table and a grouped bar chart, with tabs to switch or add comparisons" loading="lazy" data-zoom width="1403" height="358">
+        <figcaption>Comparison Reports</figcaption>
       </div>
     </figure>
     <figure>
       <div class="shot-frame">
-        <img src="images/wootric/cxi-exec-dashboard-three-graphs.png" alt="CX Team dashboard exploration: NPS for each product with a monthly trend, top detractor themes over time, and CES of the most popular tags" loading="lazy" data-zoom width="1440" height="1006">
-        <figcaption></figcaption>
+        <img src="images/wootric/cxi-create-report-onboarding.png" alt="Create Report onboarding: a modal asking which type of CSAT report to create, with large and small overall score reports and comparison reports, each with a preview and example questions it can answer" loading="lazy" data-zoom width="1440" height="1160">
+        <figcaption>Create Report onboarding</figcaption>
+      </div>
+    </figure>
+    <figure class="fig-small">
+      <div class="shot-frame">
+        <img src="images/wootric/cxi-ring-report.png" alt="Ring report: sentiment of the BUGS tag as a ring chart, with 131 responses with comments split into 46% positive, 34% neutral and 20% negative" loading="lazy" data-zoom width="471" height="358">
+        <figcaption>Ring Report</figcaption>
       </div>
     </figure>
     <h3>Rapid prototyping</h3>
@@ -289,7 +318,7 @@
   <hr class="divider">
   <section class="block" id="outcome" aria-labelledby="h-outcome">
     <p class="kicker">Outcome</p>
-    <h2 id="h-outcome">Outcome</h2>
+    <h2 id="h-outcome">Results After Launch</h2>
     <div class="card outcome-stat">
       <p class="stat-num">80%</p>
       <p>of enterprise users’ time was spent in Feedback Breakdown. CXInsights became their most used app.</p>
@@ -319,9 +348,19 @@
   <hr class="divider">
   <section class="block" id="conclusion" aria-labelledby="h-conclusion">
     <p class="kicker">Takeaway</p>
-    <h2 id="h-conclusion">Conclusion</h2>
-    <p>My first lesson, learned firsthand, was that customer data is unstructured and messy. You can design for ideal circumstances, but the better you prepare for edge cases, the more solid the experience. My second lesson still applies today: most CX dashboards still show empty screens because of bad data. The more empty results users see, the faster you lose their trust, even if the underlying problem was their data all along.</p>
-    <p>Lastly, with how AI has taken over, I’m glad I was there on the ground floor in 2020.</p>
+    <h2 id="h-conclusion">My takeaways</h2>
+    <ul class="items items--bullets">
+      <li><strong>Live customer data.</strong> When you build dashboards, reports and other views where the UI depends on customers’ data, I think it’s important to get that data in your hands right away. I think our reports could have been designed better if we had looked at them through the lens of real-world data.</li>
+      <li><strong>Live reports over saved reports.</strong> Our biggest success with CXI, I think, came from leaning into live reports and pages that loaded quickly. The Feedback Breakdown was a success because it showed live data you could drill into with a click. Still today, many dashboards suffer from the same problem: a user saves a report, reloads it, and is confused when it comes back blank.</li>
+      <li><strong>If I had to do it again.</strong> Many things:
+        <ol class="items items--numbered">
+          <li>In the end, our reports UI used a report plugin in the code. It turns out creating charts is really hard, and the plugin constrained the UI. With more research, maybe we could have found an option with more flexibility.</li>
+          <li>Launch a feature that creates a layer between imported customer data and the backend, where customers can clean, rename, or re-type data. It would have saved a lot of manual work later.</li>
+          <li>Focus on actionable insights as a layer on top of the data, instead of separate from it. The insights we created weren’t as actionable because they were hard to navigate to.</li>
+        </ol>
+      </li>
+    </ul>
+    <p>Overall, it was a gigantic app to design, build, and release, and I’m proud of the work our team did together to launch it when we did.</p>
   </section>
 
   <hr class="divider">
@@ -336,12 +375,12 @@
 
   <nav class="next" aria-label="More case studies">
     <a class="next-back" href="index.html#case-studies">← All case studies</a>
-    <a class="next-card" href="resume-pg-forsta.html">
-      <img src="images/v3/card-press-ganey.jpg" alt="" loading="lazy" width="240" height="147">
+    <a class="next-card" href="wootric-design-system.html">
+      <img src="images/v3/card-design-system.jpg" alt="" loading="lazy" width="240" height="147">
       <span class="txt">
         <span class="kicker">Next case study</span>
-        <span class="ttl">Four Projects @ Press Ganey</span>
-        <span class="sub">AI, custom surveys, &amp; web accessibility</span>
+        <span class="ttl">Running a design system as a team of one</span>
+        <span class="sub">Figma, Design System</span>
       </span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>

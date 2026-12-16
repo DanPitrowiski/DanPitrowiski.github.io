@@ -15,18 +15,20 @@ Instructions for AI coding agents working on danpitrowiski.github.io, the portfo
 
 ## Pages in scope
 
-These eight pages use the current design. Only change these unless asked.
+These ten pages use the current design. Only change these unless asked.
 
 | Page | File | Type |
 |---|---|---|
 | Homepage | `index.html` | Home |
 | AI feedback analysis (Wootric CXInsights) | `cxi-ai-feedback.html` | Case study |
 | Building trust in AI auto-tagging | `ai-auto-tagging.html` | Case study |
+| Designing AI Active Listening for Wootric surveys | `ai-active-listening.html` | Case study |
 | Running a design system as a team of one (Wootric) | `wootric-design-system.html` | Case study |
 | Four projects @ Press Ganey | `resume-pg-forsta.html` | Case study |
 | Enthuse | `enthuse.html` | Case study |
 | What Makes a Great Designer Portfolio? | `article-great-designer-portfolio.html` | Article |
 | Knight of the Living Dead | `knight.html` | Side project |
+| Designing an AI front office for my sim baseball league | `article-ai-front-office.html` | Side project |
 
 The file names are kept from the previous design so old links keep working. Don't rename them.
 
@@ -37,8 +39,6 @@ IMPORTANT: Don't edit, link to or copy from old versions of the site. They live 
 The old addresses at the root (`aboutme.html`, `index-old.html`, `*-before-*.html` and the rest) are small redirect pages to the homepage. Keep them so old links don't break. When a version is retired, move it into `versions/` the same way and leave a redirect.
 
 `article-portfolio-rebuild.html` is hidden on purpose (it isn't linked from the homepage and the page is set to noindex). It still uses the v2 styles from `versions/v2-wikipedia/`. Leave it hidden.
-
-The "AI Active Listening in Surveys" card on the homepage is commented out until Daniel finishes that case study. Leave it hidden.
 
 Never delete files. List what could be removed and let Daniel decide.
 

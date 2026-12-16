@@ -8,7 +8,7 @@ GitHub Pages doesn't publish folders that start with `_`, so nothing in here goe
 
 - `worker.js`: the Worker. It only accepts requests from danpitrowiski.github.io and localhost:8000. It sends at most 10 messages of history and 600 characters per question, and returns `{ answer, sources }`.
 - `faq.md`: your own answers to common questions. DanAI gives these close to word for word, and they win over the rest of the site. Instructions are at the top of the file.
-- `knowledge.md`: the text of the eight live pages plus the resume, with the phone number removed. Generated; don't edit by hand.
+- `knowledge.md`: the text of the nine live pages plus the resume, with the phone number removed. Generated; don't edit by hand.
 - `build-knowledge.py`: rebuilds `knowledge.md`. Run it after changing a page or the resume, then deploy again.
 - `schema.sql`: the question log table.
 - `wrangler.toml`: Worker settings. The model is set in `MODEL`, and the rate limit is 20 questions a minute per visitor.
